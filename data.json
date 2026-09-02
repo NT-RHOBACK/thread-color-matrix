@@ -323,6 +323,11 @@
         "number": "19-4111",
         "name": null,
         "hex": "#1F2C43"
+      },
+      "Marathon Rayon": {
+        "number": "1413",
+        "name": "Eclipse Blue",
+        "hex": "#1E2130"
       }
     },
     "confirmed": [
@@ -330,7 +335,11 @@
         "by": "Noelle",
         "date": null
       }
-    ]
+    ],
+    "updated": {
+      "by": "Noelle",
+      "date": "2026-09-02 16:09"
+    }
   },
   {
     "shade": "Green",
@@ -1505,9 +1514,23 @@
         "number": "1588",
         "name": "Salsa",
         "hex": "#D5392C"
+      },
+      "FHI Cotton TCX": {
+        "number": "17-1656",
+        "name": "Hot Coral",
+        "hex": "#F35B53"
       }
     },
-    "confirmed": []
+    "confirmed": [
+      {
+        "by": "Noelle",
+        "date": "2026-09-02 16:09"
+      }
+    ],
+    "updated": {
+      "by": "Noelle",
+      "date": "2026-09-02 16:09"
+    }
   },
   {
     "shade": "Red",
@@ -1542,9 +1565,23 @@
         "number": "1747",
         "name": "Candy Apple Red",
         "hex": "#931C23"
+      },
+      "Marathon Rayon": {
+        "number": "1243",
+        "name": "Carolina Red",
+        "hex": "#BE0000"
       }
     },
-    "confirmed": []
+    "confirmed": [
+      {
+        "by": "Noelle",
+        "date": "2026-09-02 16:09"
+      }
+    ],
+    "updated": {
+      "by": "Noelle",
+      "date": "2026-09-02 16:09"
+    }
   },
   {
     "shade": "Tan",
@@ -1652,9 +1689,28 @@
         "number": "1779",
         "name": "Sweet Potatoe",
         "hex": "#B74C3C"
+      },
+      "Madeira Classic": {
+        "number": "1179",
+        "name": "Sweet Potato",
+        "hex": "#C14D3C"
+      },
+      "Marathon Rayon": {
+        "number": "1436",
+        "name": "Melon",
+        "hex": "#F59B78"
       }
     },
-    "confirmed": []
+    "confirmed": [
+      {
+        "by": "Noelle",
+        "date": "2026-09-02 16:09"
+      }
+    ],
+    "updated": {
+      "by": "Noelle",
+      "date": "2026-09-02 16:09"
+    }
   },
   {
     "shade": "Brown",
@@ -1784,9 +1840,23 @@
         "number": "1917",
         "name": "Dusty Rose",
         "hex": "#C77385"
+      },
+      "Marathon Rayon": {
+        "number": "1051",
+        "name": "Watermelon",
+        "hex": "#E1A5A5"
       }
     },
-    "confirmed": []
+    "confirmed": [
+      {
+        "by": "Noelle",
+        "date": "2026-09-02 16:09"
+      }
+    ],
+    "updated": {
+      "by": "Noelle",
+      "date": "2026-09-02 16:09"
+    }
   },
   {
     "shade": "White",
@@ -1795,9 +1865,23 @@
         "number": "1713",
         "name": "Peach Blush",
         "hex": "#FEDDDE"
+      },
+      "Marathon Rayon": {
+        "number": "1029",
+        "name": "Barely Kissed",
+        "hex": "#DCD2D7"
       }
     },
-    "confirmed": []
+    "confirmed": [
+      {
+        "by": "Noelle",
+        "date": "2026-09-02 16:09"
+      }
+    ],
+    "updated": {
+      "by": "Noelle",
+      "date": "2026-09-02 16:09"
+    }
   },
   {
     "shade": "Pink",
@@ -1920,9 +2004,23 @@
         "number": "1816",
         "name": "Rustic Pink",
         "hex": "#FFB9CB"
+      },
+      "Marathon Rayon": {
+        "number": "1032",
+        "name": "Bashful Pink",
+        "hex": "#DCB9BE"
       }
     },
-    "confirmed": []
+    "confirmed": [
+      {
+        "by": "Noelle",
+        "date": "2026-09-02 16:09"
+      }
+    ],
+    "updated": {
+      "by": "Noelle",
+      "date": "2026-09-02 16:09"
+    }
   },
   {
     "shade": "Pink",
@@ -2324,9 +2422,23 @@
         "number": "1922",
         "name": "Regal Purple",
         "hex": "#432B76"
+      },
+      "Marathon Rayon": {
+        "number": "1080",
+        "name": "Purple",
+        "hex": "#8C4B91"
       }
     },
-    "confirmed": []
+    "confirmed": [
+      {
+        "by": "Noelle",
+        "date": "2026-09-02 16:09"
+      }
+    ],
+    "updated": {
+      "by": "Noelle",
+      "date": "2026-09-02 16:09"
+    }
   },
   {
     "shade": "Blue",
@@ -2346,9 +2458,23 @@
         "number": "1634",
         "name": "Grape Jelly",
         "hex": "#2F2952"
+      },
+      "Madeira Classic": {
+        "number": "1313",
+        "name": "Berry Blast",
+        "hex": "#302648"
       }
     },
-    "confirmed": []
+    "confirmed": [
+      {
+        "by": "Noelle",
+        "date": "2026-09-02 16:09"
+      }
+    ],
+    "updated": {
+      "by": "Noelle",
+      "date": "2026-09-02 16:09"
+    }
   },
   {
     "shade": "Blue",
@@ -2368,9 +2494,23 @@
         "number": "1630",
         "name": "Lavendula",
         "hex": "#9797C9"
+      },
+      "Marathon Rayon": {
+        "number": "1195",
+        "name": "Light Lavender",
+        "hex": "#9187B9"
       }
     },
-    "confirmed": []
+    "confirmed": [
+      {
+        "by": "Noelle",
+        "date": "2026-09-02 16:09"
+      }
+    ],
+    "updated": {
+      "by": "Noelle",
+      "date": "2026-09-02 16:09"
+    }
   },
   {
     "shade": "Blue",
@@ -2569,9 +2709,23 @@
         "number": "1944",
         "name": "Blueberry Smash",
         "hex": "#1F2D3A"
+      },
+      "Madeira Classic": {
+        "number": "1368",
+        "name": "Night Sky",
+        "hex": "#1B2C3E"
       }
     },
-    "confirmed": []
+    "confirmed": [
+      {
+        "by": "Noelle",
+        "date": "2026-09-02 16:09"
+      }
+    ],
+    "updated": {
+      "by": "Noelle",
+      "date": "2026-09-02 16:09"
+    }
   },
   {
     "shade": "Navy",
@@ -2723,9 +2877,23 @@
         "number": "1764",
         "name": "Denim",
         "hex": "#203B52"
+      },
+      "Madeira Classic": {
+        "number": "1277",
+        "name": "Blueberry Smash",
+        "hex": "#1B364E"
       }
     },
-    "confirmed": []
+    "confirmed": [
+      {
+        "by": "Noelle",
+        "date": "2026-09-02 16:09"
+      }
+    ],
+    "updated": {
+      "by": "Noelle",
+      "date": "2026-09-02 16:09"
+    }
   },
   {
     "shade": "Blue",
@@ -3130,9 +3298,23 @@
         "number": "1690",
         "name": "Deep Sea",
         "hex": "#14403E"
+      },
+      "Marathon Rayon": {
+        "number": "1292",
+        "name": "Ivy Green",
+        "hex": "#002D23"
       }
     },
-    "confirmed": []
+    "confirmed": [
+      {
+        "by": "Noelle",
+        "date": "2026-09-02 16:09"
+      }
+    ],
+    "updated": {
+      "by": "Noelle",
+      "date": "2026-09-02 16:09"
+    }
   },
   {
     "shade": "Navy",
@@ -3152,9 +3334,23 @@
         "number": "1985",
         "name": "Deep Rain Forest",
         "hex": "#004C3F"
+      },
+      "Marathon Rayon": {
+        "number": "1343",
+        "name": "Pine Green",
+        "hex": "#00412D"
       }
     },
-    "confirmed": []
+    "confirmed": [
+      {
+        "by": "Noelle",
+        "date": "2026-09-02 16:09"
+      }
+    ],
+    "updated": {
+      "by": "Noelle",
+      "date": "2026-09-02 16:09"
+    }
   },
   {
     "shade": "Navy",
@@ -3174,9 +3370,23 @@
         "number": "1868",
         "name": "Bottle Green",
         "hex": "#00936A"
+      },
+      "Marathon Rayon": {
+        "number": "1114",
+        "name": "Jaded Green",
+        "hex": "#4B9B82"
       }
     },
-    "confirmed": []
+    "confirmed": [
+      {
+        "by": "Noelle",
+        "date": "2026-09-02 16:09"
+      }
+    ],
+    "updated": {
+      "by": "Noelle",
+      "date": "2026-09-02 16:09"
+    }
   },
   {
     "shade": "Green",
@@ -3234,6 +3444,11 @@
         "number": "18-6026",
         "name": "Abundant Green",
         "hex": "#006339"
+      },
+      "Marathon Rayon": {
+        "number": "1342",
+        "name": "Grass Green",
+        "hex": "#0A7D00"
       }
     },
     "confirmed": [
@@ -3244,7 +3459,7 @@
     ],
     "updated": {
       "by": "Noelle",
-      "date": "2026-07-16 11:48"
+      "date": "2026-09-02 16:09"
     }
   },
   {
@@ -3265,9 +3480,23 @@
         "number": "1580",
         "name": "Jungle Green",
         "hex": "#096F50"
+      },
+      "Marathon Rayon": {
+        "number": "1442",
+        "name": "Emerald Green",
+        "hex": "#009B64"
       }
     },
-    "confirmed": []
+    "confirmed": [
+      {
+        "by": "Noelle",
+        "date": "2026-09-02 16:09"
+      }
+    ],
+    "updated": {
+      "by": "Noelle",
+      "date": "2026-09-02 16:09"
+    }
   },
   {
     "shade": "Green",
@@ -3617,9 +3846,23 @@
         "number": "1792",
         "name": "Old Gold",
         "hex": "#A57D1C"
+      },
+      "FHI Cotton TCX": {
+        "number": "17-0949",
+        "name": "Chai Tea",
+        "hex": "#B1832F"
       }
     },
-    "confirmed": []
+    "confirmed": [
+      {
+        "by": "Noelle",
+        "date": "2026-09-02 16:09"
+      }
+    ],
+    "updated": {
+      "by": "Noelle",
+      "date": "2026-09-02 16:09"
+    }
   },
   {
     "shade": "Gold",
@@ -3836,9 +4079,23 @@
         "number": "1856",
         "name": "Burnt Orange",
         "hex": "#904B26"
+      },
+      "FHI Cotton TCX": {
+        "number": "17-1342",
+        "name": "Autumnal",
+        "hex": "#A15325"
       }
     },
-    "confirmed": []
+    "confirmed": [
+      {
+        "by": "Noelle",
+        "date": "2026-09-02 16:09"
+      }
+    ],
+    "updated": {
+      "by": "Noelle",
+      "date": "2026-09-02 16:09"
+    }
   },
   {
     "shade": "Gold",
@@ -3880,9 +4137,23 @@
         "number": "1657",
         "name": "Golden Oak",
         "hex": "#785336"
+      },
+      "Madeira Classic": {
+        "number": "1057",
+        "name": "Caramel",
+        "hex": "#976D48"
       }
     },
-    "confirmed": []
+    "confirmed": [
+      {
+        "by": "Noelle",
+        "date": "2026-09-02 16:09"
+      }
+    ],
+    "updated": {
+      "by": "Noelle",
+      "date": "2026-09-02 16:09"
+    }
   },
   {
     "shade": "Brown",
@@ -3971,9 +4242,23 @@
         "number": "1938",
         "name": "Doe Skin",
         "hex": "#BBB09D"
+      },
+      "Madeira Classic": {
+        "number": "1084",
+        "name": "Sandy Shores",
+        "hex": "#D6C7A9"
       }
     },
-    "confirmed": []
+    "confirmed": [
+      {
+        "by": "Noelle",
+        "date": "2026-09-02 16:09"
+      }
+    ],
+    "updated": {
+      "by": "Noelle",
+      "date": "2026-09-02 16:09"
+    }
   },
   {
     "shade": "Brown",
@@ -7022,17 +7307,6 @@
     "confirmed": []
   },
   {
-    "shade": "Navy",
-    "brands": {
-      "Madeira Classic": {
-        "number": "1277",
-        "name": "Blueberry Smash",
-        "hex": "#1B364E"
-      }
-    },
-    "confirmed": []
-  },
-  {
     "shade": "Blue",
     "brands": {
       "Madeira Classic": {
@@ -9050,17 +9324,6 @@
     "shade": "Tan",
     "brands": {
       "Madeira Classic": {
-        "number": "1084",
-        "name": "Sandy Shores",
-        "hex": "#D6C7A9"
-      }
-    },
-    "confirmed": []
-  },
-  {
-    "shade": "Tan",
-    "brands": {
-      "Madeira Classic": {
         "number": "1060",
         "name": "Pussywillow",
         "hex": "#B9B3A1"
@@ -9683,17 +9946,6 @@
         "number": "1028",
         "name": "Hot Pink",
         "hex": "#D25F87"
-      }
-    },
-    "confirmed": []
-  },
-  {
-    "shade": "Pink",
-    "brands": {
-      "Marathon Rayon": {
-        "number": "1029",
-        "name": "Barely Kissed",
-        "hex": "#DCD2D7"
       }
     },
     "confirmed": []
@@ -10660,17 +10912,6 @@
     "confirmed": []
   },
   {
-    "shade": "Gold",
-    "brands": {
-      "Marathon Rayon": {
-        "number": "1188",
-        "name": "Gold",
-        "hex": "#FAAA00"
-      }
-    },
-    "confirmed": []
-  },
-  {
     "shade": "Orange",
     "brands": {
       "Marathon Rayon": {
@@ -11067,17 +11308,6 @@
     "confirmed": []
   },
   {
-    "shade": "Black",
-    "brands": {
-      "Marathon Rayon": {
-        "number": "1292",
-        "name": "Ivy Green",
-        "hex": "#002D23"
-      }
-    },
-    "confirmed": []
-  },
-  {
     "shade": "Green",
     "brands": {
       "Marathon Rayon": {
@@ -11359,17 +11589,6 @@
         "number": "1340",
         "name": "Spring Green",
         "hex": "#829B82"
-      }
-    },
-    "confirmed": []
-  },
-  {
-    "shade": "Black",
-    "brands": {
-      "Marathon Rayon": {
-        "number": "1343",
-        "name": "Pine Green",
-        "hex": "#00412D"
       }
     },
     "confirmed": []
@@ -27427,17 +27646,6 @@
     "shade": "Gold",
     "brands": {
       "FHI Cotton TCX": {
-        "number": "17-0529",
-        "name": "Cardamom Seed",
-        "hex": "#757331"
-      }
-    },
-    "confirmed": []
-  },
-  {
-    "shade": "Gold",
-    "brands": {
-      "FHI Cotton TCX": {
         "number": "17-0530",
         "name": "Guacamole",
         "hex": "#797B3A"
@@ -27661,17 +27869,6 @@
         "number": "17-0942",
         "name": "Medal Bronze",
         "hex": "#977547"
-      }
-    },
-    "confirmed": []
-  },
-  {
-    "shade": "Gold",
-    "brands": {
-      "FHI Cotton TCX": {
-        "number": "17-0949",
-        "name": "Chai Tea",
-        "hex": "#B1832F"
       }
     },
     "confirmed": []
@@ -28299,17 +28496,6 @@
         "number": "17-1341",
         "name": "Tawny Orange",
         "hex": "#D37F6F"
-      }
-    },
-    "confirmed": []
-  },
-  {
-    "shade": "Brown",
-    "brands": {
-      "FHI Cotton TCX": {
-        "number": "17-1342",
-        "name": "Autumnal",
-        "hex": "#A15325"
       }
     },
     "confirmed": []
@@ -29080,17 +29266,6 @@
         "number": "17-1654",
         "name": "Poinsettia",
         "hex": "#CB3441"
-      }
-    },
-    "confirmed": []
-  },
-  {
-    "shade": "Red",
-    "brands": {
-      "FHI Cotton TCX": {
-        "number": "17-1656",
-        "name": "Hot Coral",
-        "hex": "#F35B53"
       }
     },
     "confirmed": []
@@ -52196,6 +52371,11 @@
         "number": "1951",
         "name": "Pumpkin Chiffon",
         "hex": "#F89C04"
+      },
+      "Marathon Rayon": {
+        "number": "1188",
+        "name": "Gold",
+        "hex": "#FAAA00"
       }
     },
     "confirmed": [
@@ -52203,7 +52383,11 @@
         "by": "Noelle",
         "date": "2026-07-07"
       }
-    ]
+    ],
+    "updated": {
+      "by": "Noelle",
+      "date": "2026-09-02 16:09"
+    }
   },
   {
     "shade": "Brown",
@@ -52595,6 +52779,11 @@
         "number": "1460",
         "name": "Young Avocado",
         "hex": "#A5B946"
+      },
+      "FHI Cotton TCX": {
+        "number": "17-0529",
+        "name": "Cardamom Seed",
+        "hex": "#757331"
       }
     },
     "confirmed": [
@@ -52602,7 +52791,11 @@
         "by": "Noelle",
         "date": "2026-07-07"
       }
-    ]
+    ],
+    "updated": {
+      "by": "Noelle",
+      "date": "2026-09-02 16:09"
+    }
   },
   {
     "shade": "Blue",
@@ -52831,17 +53024,6 @@
         "number": "1441",
         "name": "Steel Blue",
         "hex": "#5578A0"
-      }
-    },
-    "confirmed": []
-  },
-  {
-    "shade": "Green",
-    "brands": {
-      "Marathon Rayon": {
-        "number": "1442",
-        "name": "Emerald Green",
-        "hex": "#009B64"
       }
     },
     "confirmed": []
