@@ -135,18 +135,29 @@
         "name": "Lemonade",
         "hex": "#FDDE50"
       },
-      "Madeira Classic": {
-        "number": "1023",
-        "name": "Citron",
-        "hex": "#FFED5A"
-      }
+      "Madeira Classic": [
+        {
+          "number": "1023",
+          "name": "Citron",
+          "hex": "#FFED5A"
+        },
+        {
+          "number": "1180",
+          "name": "Daffodil",
+          "hex": "#F9D62C"
+        }
+      ]
     },
     "confirmed": [
       {
         "by": "Noelle",
         "date": null
       }
-    ]
+    ],
+    "updated": {
+      "by": "Noelle",
+      "date": "2026-12-15 10:58"
+    }
   },
   {
     "shade": "Red",
@@ -224,6 +235,9 @@
         "number": "1180",
         "name": "Black",
         "hex": "#000000"
+      },
+      "Robison Anton Rayon": {
+        "number": "2296"
       }
     },
     "confirmed": [
@@ -231,7 +245,11 @@
         "by": "Noelle",
         "date": null
       }
-    ]
+    ],
+    "updated": {
+      "by": "Noelle",
+      "date": "2026-12-15 10:58"
+    }
   },
   {
     "shade": "Navy",
@@ -755,6 +773,11 @@
           "number": "1064",
           "name": "Goldenrod",
           "hex": "#FFD000"
+        },
+        {
+          "number": "1223",
+          "name": "Lemon Tart",
+          "hex": "#EDD00D"
         }
       ],
       "FHI Cotton TCX": {
@@ -777,7 +800,11 @@
         "by": "Noelle",
         "date": "2026-07-07"
       }
-    ]
+    ],
+    "updated": {
+      "by": "Noelle",
+      "date": "2026-12-15 10:58"
+    }
   },
   {
     "shade": "Tan",
@@ -1549,6 +1576,9 @@
         "number": "1050",
         "name": "Red",
         "hex": "#B93C50"
+      },
+      "Robison Anton Rayon": {
+        "number": "2263"
       }
     },
     "confirmed": [
@@ -1556,7 +1586,11 @@
         "by": "Noelle",
         "date": "2026-07-07"
       }
-    ]
+    ],
+    "updated": {
+      "by": "Noelle",
+      "date": "2026-12-15 10:58"
+    }
   },
   {
     "shade": "Red",
@@ -2128,9 +2162,23 @@
         "number": "1549",
         "name": "Pink Sorbet",
         "hex": "#FCBFDC"
+      },
+      "Madeira Classic": {
+        "number": "1121",
+        "name": "Candy Heart",
+        "hex": "#E8ABCA"
       }
     },
-    "confirmed": []
+    "confirmed": [
+      {
+        "by": "Noelle",
+        "date": "2026-12-15 10:58"
+      }
+    ],
+    "updated": {
+      "by": "Noelle",
+      "date": "2026-12-15 10:58"
+    }
   },
   {
     "shade": "Pink",
@@ -2844,9 +2892,23 @@
         "number": "1828",
         "name": "Work Shirt",
         "hex": "#3D84AF"
+      },
+      "Madeira Classic": {
+        "number": "1375",
+        "name": "Work Shirt",
+        "hex": "#5594BA"
       }
     },
-    "confirmed": []
+    "confirmed": [
+      {
+        "by": "Noelle",
+        "date": "2026-12-15 10:58"
+      }
+    ],
+    "updated": {
+      "by": "Noelle",
+      "date": "2026-12-15 10:58"
+    }
   },
   {
     "shade": "Blue",
@@ -3001,9 +3063,23 @@
         "number": "1932",
         "name": "Summer Sky",
         "hex": "#89CFF0"
+      },
+      "Madeira Classic": {
+        "number": "1373",
+        "name": "Cerulean Frost",
+        "hex": "#71ADC8"
       }
     },
-    "confirmed": []
+    "confirmed": [
+      {
+        "by": "Noelle",
+        "date": "2026-12-15 10:58"
+      }
+    ],
+    "updated": {
+      "by": "Noelle",
+      "date": "2026-12-15 10:58"
+    }
   },
   {
     "shade": "Blue",
@@ -3089,9 +3165,30 @@
         "number": "1895",
         "name": "Teal Blue",
         "hex": "#028DAD"
-      }
+      },
+      "Madeira Classic": [
+        {
+          "number": "1294",
+          "name": "Liberty",
+          "hex": "#208FAE"
+        },
+        {
+          "number": "1096",
+          "name": "Cobalt",
+          "hex": "#2B80A3"
+        }
+      ]
     },
-    "confirmed": []
+    "confirmed": [
+      {
+        "by": "Noelle",
+        "date": "2026-12-15 10:58"
+      }
+    ],
+    "updated": {
+      "by": "Noelle",
+      "date": "2026-12-15 10:58"
+    }
   },
   {
     "shade": "Blue",
@@ -3188,9 +3285,23 @@
         "number": "1991",
         "name": "Malachite",
         "hex": "#006A75"
+      },
+      "Madeira Classic": {
+        "number": "1091",
+        "name": "Teal Blue",
+        "hex": "#0A7586"
       }
     },
-    "confirmed": []
+    "confirmed": [
+      {
+        "by": "Noelle",
+        "date": "2026-12-15 10:58"
+      }
+    ],
+    "updated": {
+      "by": "Noelle",
+      "date": "2026-12-15 10:58"
+    }
   },
   {
     "shade": "Navy",
@@ -3232,9 +3343,23 @@
         "number": "1685",
         "name": "Tree Frog",
         "hex": "#008E8A"
+      },
+      "Madeira Classic": {
+        "number": "1293",
+        "name": "Malachite",
+        "hex": "#007070"
       }
     },
-    "confirmed": []
+    "confirmed": [
+      {
+        "by": "Noelle",
+        "date": "2026-12-15 10:58"
+      }
+    ],
+    "updated": {
+      "by": "Noelle",
+      "date": "2026-12-15 10:58"
+    }
   },
   {
     "shade": "Navy",
@@ -4104,9 +4229,23 @@
         "number": "1753",
         "name": "Penny",
         "hex": "#B96D3A"
+      },
+      "Madeira Classic": {
+        "number": "1226",
+        "name": "Amber",
+        "hex": "#C88652"
       }
     },
-    "confirmed": []
+    "confirmed": [
+      {
+        "by": "Noelle",
+        "date": "2026-12-15 10:58"
+      }
+    ],
+    "updated": {
+      "by": "Noelle",
+      "date": "2026-12-15 10:58"
+    }
   },
   {
     "shade": "Brown",
@@ -4718,9 +4857,23 @@
         "number": "1689",
         "name": "Shark",
         "hex": "#606460"
+      },
+      "Madeira Classic": {
+        "number": "1288",
+        "name": "Shark",
+        "hex": "#6D6F69"
       }
     },
-    "confirmed": []
+    "confirmed": [
+      {
+        "by": "Noelle",
+        "date": "2026-12-15 10:58"
+      }
+    ],
+    "updated": {
+      "by": "Noelle",
+      "date": "2026-12-15 10:58"
+    }
   },
   {
     "shade": "Grey",
@@ -5444,17 +5597,6 @@
     "shade": "Yellow",
     "brands": {
       "Madeira Classic": {
-        "number": "1180",
-        "name": "Daffodil",
-        "hex": "#F9D62C"
-      }
-    },
-    "confirmed": []
-  },
-  {
-    "shade": "Yellow",
-    "brands": {
-      "Madeira Classic": {
         "number": "1135",
         "name": "Baby Chick",
         "hex": "#FDE87A"
@@ -5490,9 +5632,21 @@
         "number": "1007",
         "name": "Yellow",
         "hex": "#F5E68C"
+      },
+      "Robison Anton Rayon": {
+        "number": "2560"
       }
     },
-    "confirmed": []
+    "confirmed": [
+      {
+        "by": "Noelle",
+        "date": "2026-12-15 10:58"
+      }
+    ],
+    "updated": {
+      "by": "Noelle",
+      "date": "2026-12-15 10:58"
+    }
   },
   {
     "shade": "Gold",
@@ -7318,17 +7472,6 @@
     "confirmed": []
   },
   {
-    "shade": "Blue",
-    "brands": {
-      "Madeira Classic": {
-        "number": "1375",
-        "name": "Work Shirt",
-        "hex": "#5594BA"
-      }
-    },
-    "confirmed": []
-  },
-  {
     "shade": "Navy",
     "brands": {
       "Madeira Classic": {
@@ -7464,17 +7607,6 @@
         "number": "1092",
         "name": "Summer Sky",
         "hex": "#91BDD0"
-      }
-    },
-    "confirmed": []
-  },
-  {
-    "shade": "Blue",
-    "brands": {
-      "Madeira Classic": {
-        "number": "1294",
-        "name": "Liberty",
-        "hex": "#208FAE"
       }
     },
     "confirmed": []
@@ -9457,9 +9589,23 @@
         "number": "1040",
         "name": "Weimaraner",
         "hex": "#7C7776"
+      },
+      "Marathon Rayon": {
+        "number": "1215",
+        "name": "Gunpowder",
+        "hex": "#646464"
       }
     },
-    "confirmed": []
+    "confirmed": [
+      {
+        "by": "Noelle",
+        "date": "2026-12-15 10:58"
+      }
+    ],
+    "updated": {
+      "by": "Noelle",
+      "date": "2026-12-15 10:58"
+    }
   },
   {
     "shade": "Grey",
@@ -9506,17 +9652,6 @@
         "number": "1240",
         "name": "Stone",
         "hex": "#65605B"
-      }
-    },
-    "confirmed": []
-  },
-  {
-    "shade": "Grey",
-    "brands": {
-      "Madeira Classic": {
-        "number": "1288",
-        "name": "Shark",
-        "hex": "#6D6F69"
       }
     },
     "confirmed": []
@@ -10122,17 +10257,6 @@
         "number": "1059",
         "name": "Blue Raspberry",
         "hex": "#64AFD2"
-      }
-    },
-    "confirmed": []
-  },
-  {
-    "shade": "Grey",
-    "brands": {
-      "Marathon Rayon": {
-        "number": "1060",
-        "name": "Paris Blue",
-        "hex": "#CDC8D2"
       }
     },
     "confirmed": []
@@ -10769,17 +10893,6 @@
     "confirmed": []
   },
   {
-    "shade": "Blue",
-    "brands": {
-      "Marathon Rayon": {
-        "number": "1165",
-        "name": "London Fog",
-        "hex": "#9199AA"
-      }
-    },
-    "confirmed": []
-  },
-  {
     "shade": "Pink",
     "brands": {
       "Marathon Rayon": {
@@ -11050,17 +11163,6 @@
         "number": "1214",
         "name": "Purple Icing",
         "hex": "#8C7D8C"
-      }
-    },
-    "confirmed": []
-  },
-  {
-    "shade": "Grey",
-    "brands": {
-      "Marathon Rayon": {
-        "number": "1215",
-        "name": "Gunpowder",
-        "hex": "#646464"
       }
     },
     "confirmed": []
@@ -52022,9 +52124,23 @@
         "number": "1505",
         "name": "Polished Silver",
         "hex": "#A7ADB2"
+      },
+      "Marathon Rayon": {
+        "number": "1165",
+        "name": "London Fog",
+        "hex": "#9199AA"
       }
     },
-    "confirmed": []
+    "confirmed": [
+      {
+        "by": "Noelle",
+        "date": "2026-12-15 10:58"
+      }
+    ],
+    "updated": {
+      "by": "Noelle",
+      "date": "2026-12-15 10:58"
+    }
   },
   {
     "shade": "Gold",
@@ -52256,18 +52372,29 @@
         "name": "Blue Hydrangea",
         "hex": "#97BCD9"
       },
-      "Marathon Rayon": {
-        "number": "1055",
-        "name": "Baby Blue",
-        "hex": "#D2E1F0"
-      }
+      "Marathon Rayon": [
+        {
+          "number": "1055",
+          "name": "Baby Blue",
+          "hex": "#D2E1F0"
+        },
+        {
+          "number": "1060",
+          "name": "Paris Blue",
+          "hex": "#CDC8D2"
+        }
+      ]
     },
     "confirmed": [
       {
         "by": "Noelle",
         "date": "2026-07-07"
       }
-    ]
+    ],
+    "updated": {
+      "by": "Noelle",
+      "date": "2026-12-15 10:58"
+    }
   },
   {
     "shade": "Grey",
