@@ -3404,9 +3404,23 @@
         "number": "1692",
         "name": "Limestone",
         "hex": "#A2CFCE"
+      },
+      "Madeira Classic": {
+        "number": "1292",
+        "name": "Limestone",
+        "hex": "#9AD0CF"
       }
     },
-    "confirmed": []
+    "confirmed": [
+      {
+        "by": "Noelle",
+        "date": "2026-12-15 11:33"
+      }
+    ],
+    "updated": {
+      "by": "Noelle",
+      "date": "2026-12-15 11:33"
+    }
   },
   {
     "shade": "Blue",
@@ -3688,9 +3702,23 @@
         "number": "1651",
         "name": "Celtic Green",
         "hex": "#007E3B"
+      },
+      "Madeira Classic": {
+        "number": "1250",
+        "name": "Christmas Green",
+        "hex": "#007549"
       }
     },
-    "confirmed": []
+    "confirmed": [
+      {
+        "by": "Noelle",
+        "date": "2026-12-15 11:33"
+      }
+    ],
+    "updated": {
+      "by": "Noelle",
+      "date": "2026-12-15 11:33"
+    }
   },
   {
     "shade": "Green",
