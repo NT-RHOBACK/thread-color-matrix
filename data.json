@@ -1924,9 +1924,23 @@
         "number": "1818",
         "name": "Powder Pink",
         "hex": "#ECCBC6"
+      },
+      "Madeira Classic": {
+        "number": "1013",
+        "name": "Peach Blush",
+        "hex": "#FBDCD3"
       }
     },
-    "confirmed": []
+    "confirmed": [
+      {
+        "by": "Noelle",
+        "date": "2026-12-15 11:00"
+      }
+    ],
+    "updated": {
+      "by": "Noelle",
+      "date": "2026-12-15 11:00"
+    }
   },
   {
     "shade": "Pink",
