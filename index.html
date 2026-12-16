@@ -269,6 +269,15 @@ footer {
 }
 footer a { color: var(--text-muted); }
 
+/* ── Tabs ── */
+.tabs { display: flex; gap: 4px; flex-shrink: 0; }
+.tab-btn { padding: 7px 14px; border: 1.5px solid var(--border); border-radius: 6px; background: white; color: var(--text-muted); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.tab-btn:hover { background: #f0f0ee; color: var(--text); }
+.tab-btn.active { background: #111; color: white; border-color: #111; }
+#fabricTable { width: auto; min-width: min(620px, 100%); }
+.hex-swatch.none { border-color: transparent; }
+@media (max-width: 700px) { .search-row { flex-wrap: wrap; } .search-wrap { max-width: none; } }
+
 /* ── Search highlight ── */
 mark { background: #fff3cd; border-radius: 2px; padding: 0 1px; }
 </style>
@@ -277,7 +286,7 @@ mark { background: #fff3cd; border-radius: 2px; padding: 0 1px; }
 
 <header>
   <div class="header-left">
-    <h1>Rhoback Thread Color Matrix <span class="vbadge">TCM v1.01</span></h1>
+    <h1>Rhoback Thread Color Matrix <span class="vbadge">TCM v1.02</span></h1>
     <p>Cross-brand thread equivalents · Madeira Polyneon &amp; Classic · FHI Cotton TCX · Marathon Rayon &amp; Polyester · Robison Anton · Pantone</p>
   </div>
   <div class="header-right">
@@ -290,6 +299,10 @@ mark { background: #fff3cd; border-radius: 2px; padding: 0 1px; }
 
 <div class="controls">
   <div class="search-row">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="threads">Thread Matches</button>
+      <button class="tab-btn" data-tab="fabric">Rhoback Fabric Colors</button>
+    </div>
     <span class="stats" id="statsLabel"></span>
     <div class="search-wrap">
       <span class="search-icon">🔍</span>
@@ -309,9 +322,22 @@ mark { background: #fff3cd; border-radius: 2px; padding: 0 1px; }
     <thead id="tableHead"></thead>
     <tbody id="tableBody"></tbody>
   </table>
+  <table id="fabricTable" style="display:none">
+    <thead id="fabricHead"><tr>
+      <th>
+        <div class="th-label">Rhoback Color Name</div>
+        <div class="th-sorts"><button class="sbtn" data-key="fabric" title="Sort by Rhoback color name">Aa<span class="arr"></span></button></div>
+      </th>
+      <th class="brand-header">
+        <div class="th-label">Madeira Polyneon</div>
+        <div class="th-sorts"><button class="sbtn" data-key="number" title="Sort by Madeira Polyneon number">№<span class="arr"></span></button></div>
+      </th>
+    </tr></thead>
+    <tbody id="fabricBody"></tbody>
+  </table>
   <div class="empty-state" id="emptyState" style="display:none">
     <h3>No matches found</h3>
-    <p>Try a different search term, or clear the shade filter.</p>
+    <p id="emptyHint">Try a different search term, or clear the shade filter.</p>
   </div>
 </div>
 
@@ -352,6 +378,11 @@ let activeShade = 'all';
 let searchQuery  = '';
 let sortState = { key: null, dir: 1 };   // key null = original (last-entered) order
 
+// Rhoback fabric color -> Madeira Polyneon matches. Separate list (fabric.json), never mixed into DATA.
+let FABRIC = [];
+let activeTab = 'threads';
+let fabricSort = { key: 'fabric', dir: 1 };
+
 async function loadData() {
   try {
     const r = await fetch('data.json');
@@ -360,6 +391,10 @@ async function loadData() {
     // Fallback: inline data (populated by build script)
     DATA = INLINE_DATA;
   }
+  try {
+    const f = await fetch('fabric.json');
+    if (f.ok) FABRIC = await f.json();
+  } catch(e) { /* the fabric tab shows as empty; the thread matrix still works */ }
   DATA.forEach((row, i) => { row._i = i; });   // stable insertion order = "entered" order
   init();
 }
@@ -371,6 +406,7 @@ function init() {
   buildShadeFilters();
   buildHeader();
   buildLinks();
+  buildTabs();
   render();
 
   const input = document.getElementById('searchInput');
@@ -411,6 +447,68 @@ function setShade(shade) {
   activeShade = shade;
   document.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.shade === shade));
   render();
+}
+
+function buildTabs() {
+  // Thread names + swatches come from the matrix data, so fabric.json only stores the Polyneon number
+  const poly = {};
+  DATA.forEach(e => asList(e.brands['Madeira Polyneon']).forEach(t => { if (t.number && !poly[t.number]) poly[t.number] = t; }));
+  FABRIC.forEach(f => { f._threads = f.polyneon.map(n => poly[n] || { number: n }); });
+
+  document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
+    activeTab = btn.dataset.tab;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+    const fabric = activeTab === 'fabric';
+    document.getElementById('shadeFilters').style.display = fabric ? 'none' : '';
+    document.getElementById('mainTable').style.display = fabric ? 'none' : '';
+    document.getElementById('fabricTable').style.display = fabric ? '' : 'none';
+    document.getElementById('emptyHint').textContent = fabric
+      ? 'Try a different search term.' : 'Try a different search term, or clear the shade filter.';
+    window.scrollTo(0, 0);
+    render();
+  }));
+
+  document.getElementById('fabricHead').addEventListener('click', e => {
+    const btn = e.target.closest('.sbtn');
+    if (!btn) return;
+    const key = btn.dataset.key;
+    fabricSort = { key, dir: fabricSort.key === key ? -fabricSort.dir : 1 };
+    renderFabric();
+  });
+}
+
+function threadHtml(d) {
+  return `<div class="thread-item">
+        ${d.hex    ? `<span class="hex-swatch" style="background:${d.hex}"></span>` : ''}
+        ${d.number ? `<span class="thread-number">${hl(String(d.number))}</span>` : ''}
+        ${d.name   ? `<span class="thread-name">${hl(d.name)}</span>` : ''}
+        ${d.hex    ? `<span class="thread-hexcode">${hl(d.hex)}</span>` : ''}
+      </div>`;
+}
+
+function renderFabric() {
+  const q = searchQuery;
+  const has = v => v && String(v).toLowerCase().includes(q);
+  const val = f => fabricSort.key === 'number' ? naturalKey(f.polyneon[0]) : f.fabric.toLowerCase();
+  const rows = FABRIC
+    .filter(f => !q || has(f.fabric) || f._threads.some(t => has(t.number) || has(t.name) || has(t.hex)))
+    .sort((a, b) => (val(a) < val(b) ? -1 : val(a) > val(b) ? 1 : 0) * fabricSort.dir);
+
+  document.querySelectorAll('#fabricHead .sbtn').forEach(btn => {
+    const on = btn.dataset.key === fabricSort.key;
+    btn.classList.toggle('active', on);
+    btn.querySelector('.arr').textContent = on ? (fabricSort.dir === 1 ? ' ▲' : ' ▼') : '';
+  });
+  document.getElementById('statsLabel').textContent = `${rows.length} of ${FABRIC.length} fabric colors`;
+  document.getElementById('fabricTable').style.display = rows.length ? '' : 'none';
+  document.getElementById('emptyState').style.display = rows.length ? 'none' : 'block';
+  document.getElementById('fabricBody').innerHTML = rows.map(f => `<tr>
+    <td><div class="shade-wrap">
+      <span class="hex-swatch${f.hex ? '' : ' none'}"${f.hex ? ` style="background:${f.hex}"` : ''}></span>
+      <span class="shade-name">${hl(f.fabric)}</span>
+    </div></td>
+    <td class="brand-cell">${f._threads.map(threadHtml).join('')}</td>
+  </tr>`).join('');
 }
 
 function buildLinks() {
@@ -593,6 +691,7 @@ function fmtWhen(when) {
 // Render
 // ─────────────────────────────────────────────
 function render() {
+  if (activeTab === 'fabric') { renderFabric(); return; }
   const filtered = sortRows(DATA.filter(matches));
   updateSortIndicators();
   const tbody = document.getElementById('tableBody');
@@ -626,12 +725,7 @@ function render() {
       if (!items.length) {
         return `<td class="brand-cell"><span class="empty">—</span></td>`;
       }
-      const inner = items.map(d => `<div class="thread-item">
-        ${d.hex    ? `<span class="hex-swatch" style="background:${d.hex}"></span>` : ''}
-        ${d.number ? `<span class="thread-number">${hl(String(d.number))}</span>` : ''}
-        ${d.name   ? `<span class="thread-name">${hl(d.name)}</span>` : ''}
-        ${d.hex    ? `<span class="thread-hexcode">${hl(d.hex)}</span>` : ''}
-      </div>`).join('');
+      const inner = items.map(threadHtml).join('');
       return `<td class="brand-cell">${inner}</td>`;
     }).join('');
 
