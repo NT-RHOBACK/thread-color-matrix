@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rhoback Thread Color Matrix</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2329304E'/%3E%3Cpath d='M8 7h16v4H8zM8 21h16v4H8zM11 11h10v10H11z' fill='white'/%3E%3Cpath d='M11 15.5l10-2M11 19l10-2' stroke='%2329304E' stroke-width='1.6'/%3E%3C/svg%3E">
+<style>
+/* Same look as the Logo Library / Embroidery Portal: Admiral Navy, Old Glory Red, Futura PT headings, Aptos body */
+:root {
+  --navy: #29304E;
+  --navy-h: #49516C;
+  --red: #BF2033;
+  --bg: #F7F7F7;
+  --surface: #ffffff;
+  --border: #E8ECF0;
+  --text: #29304E;
+  --text-muted: #6B7B8D;
+  --head: "Futura PT", futura-pt, "Tw Cen MT", "Century Gothic", "Futura", sans-serif;
+  --radius: 8px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Aptos", "Segoe UI", -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+/* ── Header ── */
+.top-bar { position: relative; background: var(--navy); color: #fff; font-family: var(--head); font-size: 12px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; padding: 10px 24px; text-align: center; }
+.top-info { position: absolute; right: 24px; top: 0; bottom: 0; display: flex; align-items: center; gap: 12px; letter-spacing: 0; text-transform: none; }
+.vbadge { font-family: "Aptos", "Segoe UI", sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.5px; color: #C9D0E6; white-space: nowrap; }
+.sticky-top { position: sticky; top: 0; z-index: 100; background: white; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+header {
+  background: white;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.header-left { display: flex; align-items: center; gap: 16px; }
+.brand { font-size: 20px; font-weight: 700; letter-spacing: 3px; color: var(--navy); line-height: 1.2; }
+.ridge { display: flex; flex-shrink: 0; }
+.ridge span { width: 4px; height: 36px; }
+.ridge .r { background: var(--red); }
+.ridge .n { background: var(--navy); }
+.header-left h1 { font-family: var(--head); font-size: 14px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--navy); }
+.header-right { display: flex; align-items: center; gap: 16px; }
+.header-right a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: var(--navy);
+  border: 1px solid var(--navy);
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.15s;
+}
+.header-right a:hover { background: var(--navy-h); border-color: var(--navy-h); }
+
+/* ── Controls bar ── */
+.controls {
+  background: white;
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px 14px;
+}
+.info-row { display: flex; gap: 6px 16px; align-items: baseline; justify-content: space-between; flex-wrap: wrap; margin-bottom: 12px; }
+.subtitle { font-size: 12px; color: var(--text-muted); }
+.search-wrap { position: relative; width: 320px; }
+.search-icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #aaa;
+  pointer-events: none;
+  font-size: 14px;
+}
+#searchInput {
+  width: 100%;
+  padding: 7px 28px 7px 34px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--navy);
+  outline: none;
+  transition: border-color 0.15s;
+  background: white;
+}
+#searchInput:focus { border-color: var(--navy); }
+.clear-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #aaa;
+  font-size: 16px;
+  padding: 2px 4px;
+  display: none;
+}
+.clear-btn.visible { display: block; }
+
+.stats { font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+
+/* ── Shade filter pills ── */
+.filter-row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.filter-label { font-size: 11px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-right: 4px; }
+.disclaimer { display: inline-block; font-size: 12px; color: var(--navy-h); margin-top: 10px; background: #F3F5FA; border-left: 3px solid var(--red); border-radius: 4px; padding: 7px 10px; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  background: #F0F2F7;
+  font-family: inherit;
+  color: var(--navy-h);
+  transition: all 0.12s;
+  user-select: none;
+}
+.chip:hover { background: #E6EAF6; color: var(--text); }
+.chip.active { background: var(--navy); color: white; border-color: var(--navy); }
+.chip .dot {
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  border: 1px solid rgba(0,0,0,0.15);
+  flex-shrink: 0;
+}
+.chip.active .dot { border-color: rgba(255,255,255,0.3); }
+
+/* ── Table wrapper ── */
+.table-wrap {
+  padding: 20px 24px;
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 0 0 1px var(--border);
+  min-width: 960px;
+}
+thead th {
+  padding: 10px 14px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-muted);
+  background: white;
+  border-bottom: 2px solid var(--navy);
+  white-space: nowrap;
+}
+thead th.brand-header { border-left: 1px solid var(--border); }
+.th-label { margin-bottom: 5px; }
+.th-sorts { display: flex; gap: 4px; }
+.sbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 6px;
+  border: 1px solid var(--border);
+  background: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: var(--text-muted);
+  text-transform: none;
+  transition: all 0.12s;
+}
+.sbtn:hover { background: #F0F2F7; color: var(--text); }
+.sbtn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+.sbtn .arr { font-size: 9px; }
+.submit-date { font-size: 11px; color: #aaa; margin-top: 1px; }
+.submit-time { color: #c2c2c2; }
+
+tbody tr { border-bottom: 1px solid var(--border); transition: background 0.1s; }
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: #F3F5FA; }
+
+td { padding: 10px 14px; vertical-align: top; }
+td.brand-cell { border-left: 1px solid var(--border); }
+
+/* ── Shade cell ── */
+.shade-wrap { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+.shade-swatch { width: 14px; height: 14px; border-radius: 3px; border: 1px solid rgba(0,0,0,0.12); flex-shrink: 0; }
+.shade-name { font-weight: 500; font-size: 13px; }
+
+/* ── Thread cell (compact single line per match) ── */
+.thread-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+.thread-item + .thread-item {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed #D6DBE4;
+}
+.hex-swatch {
+  width: 14px; height: 14px;
+  border-radius: 3px;
+  border: 1px solid rgba(0,0,0,0.15);
+  flex-shrink: 0;
+}
+.thread-number {
+  font-size: 13px;
+  font-weight: 600;
+  font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+  color: var(--navy);
+  letter-spacing: -0.3px;
+}
+.thread-name { font-size: 12px; color: var(--text-muted); }
+.thread-hexcode {
+  margin-left: auto;
+  padding-left: 12px;
+  font-size: 11px;
+  font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+  color: var(--text-muted);
+}
+.empty { color: #d0d0d0; font-size: 13px; }
+
+/* ── Confirmed badge ── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.badge-yes  { background: #edf7ed; color: #2e7d32; }
+.badge-pend { background: #fff8e1; color: #e65100; }
+.badge-names { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+
+/* ── Empty state ── */
+.empty-state {
+  text-align: center;
+  padding: 64px 24px;
+  color: var(--text-muted);
+}
+.empty-state h3 { font-family: var(--head); font-size: 18px; margin-bottom: 6px; color: var(--text); }
+
+/* ── Footer ── */
+footer {
+  text-align: center;
+  padding: 24px;
+  font-size: 12px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  margin-top: 8px;
+}
+footer a { color: var(--text-muted); }
+
+/* ── Tabs ── */
+.tabs { display: flex; overflow-x: auto; margin: 0 -24px 14px; padding: 0 24px; border-bottom: 1px solid var(--border); }
+.tab-btn { padding: 14px 24px; border: none; border-bottom: 3px solid transparent; background: none; color: var(--text-muted); font-family: var(--head); font-size: 13px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; white-space: nowrap; }
+.tab-btn:hover { color: var(--navy); }
+.tab-btn.active { color: var(--navy); border-bottom-color: var(--red); }
+#fabricTable { width: auto; min-width: min(620px, 100%); }
+.hex-swatch.none { border-color: transparent; }
+@media (max-width: 1100px) { .top-bar { text-align: left; } }
+@media (max-width: 700px) {
+  .sticky-top { display: contents; }
+  header { position: sticky; top: 0; z-index: 100; padding: 12px 16px; }
+  .brand { font-size: 17px; letter-spacing: 2px; } .ridge span { height: 28px; } .header-left { gap: 10px; } .header-left h1 { font-size: 12px; letter-spacing: 1px; }
+  .header-right { width: 100%; gap: 10px; } .search-wrap { flex: 1; width: auto; min-width: 0; }
+  .top-bar { font-size: 10px; letter-spacing: 2px; padding: 10px 16px; } .top-info { right: 16px; }
+  .tab-btn { padding: 12px 10px; font-size: 12px; letter-spacing: 1px; }
+}
+
+/* ── Search highlight ── */
+mark { background: #fff3cd; border-radius: 2px; padding: 0 1px; }
+</style>
+</head>
+<body>
+
+<div class="top-bar">Rhoback &mdash; Embroidery<div class="top-info"><span class="vbadge">TCM v1.05</span></div></div>
+<div class="sticky-top">
+<header>
+  <div class="header-left">
+    <div class="brand">RHOBACK</div>
+    <div class="ridge"><span class="r"></span><span class="n"></span></div>
+    <h1>Thread Color Matrix</h1>
+  </div>
+  <div class="header-right">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Search by number, color name, or brand…" autocomplete="off" />
+      <button class="clear-btn" id="clearBtn" title="Clear search">✕</button>
+    </div>
+    <a id="suggestLink" href="#" target="_blank" rel="noopener">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      Suggest a Match
+    </a>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="threads">Thread Matches</button>
+    <button class="tab-btn" data-tab="fabric">Rhoback Fabric Colors</button>
+  </div>
+  <div class="info-row">
+    <span class="stats" id="statsLabel"></span>
+    <span class="subtitle">Cross-brand thread equivalents · Madeira Polyneon &amp; Classic · FHI Cotton TCX · Marathon Rayon &amp; Polyester · Robison Anton · Pantone</span>
+  </div>
+  <div class="filter-row" id="shadeFilters">
+    <span class="filter-label">Shade</span>
+    <button class="chip active" data-shade="all">All</button>
+  </div>
+  <div class="disclaimer">⚠ Hex codes shown are on-screen approximations — actual thread colors will vary slightly.</div>
+</div>
+</div>
+
+<div class="table-wrap">
+  <table id="mainTable">
+    <thead id="tableHead"></thead>
+    <tbody id="tableBody"></tbody>
+  </table>
+  <table id="fabricTable" style="display:none">
+    <thead id="fabricHead"><tr>
+      <th>
+        <div class="th-label">Rhoback Color Name</div>
+        <div class="th-sorts"><button class="sbtn" data-key="fabric" title="Sort by Rhoback color name">Aa<span class="arr"></span></button></div>
+      </th>
+      <th class="brand-header">
+        <div class="th-label">Madeira Polyneon</div>
+        <div class="th-sorts"><button class="sbtn" data-key="number" title="Sort by Madeira Polyneon number">№<span class="arr"></span></button></div>
+      </th>
+    </tr></thead>
+    <tbody id="fabricBody"></tbody>
+  </table>
+  <div class="empty-state" id="emptyState" style="display:none">
+    <h3>No matches found</h3>
+    <p id="emptyHint">Try a different search term, or clear the shade filter.</p>
+  </div>
+</div>
+
+<footer>
+  Rhoback Embroidery &mdash; Thread Color Matrix &mdash;
+  <a id="footerGHLink" href="#" target="_blank">View on GitHub</a>
+</footer>
+
+<script>
+// ─────────────────────────────────────────────
+// CONFIG — update GITHUB_REPO after you create it
+// ─────────────────────────────────────────────
+const GITHUB_REPO = 'NT-RHOBACK/thread-color-matrix';
+
+const SHADE_COLORS = {
+  'Black':  '#1a1a1a', 'Blue':   '#4a7fc1', 'Brown':  '#8B5E3C',
+  'Gold':   '#C9A84C', 'Green':  '#2E7D32', 'Grey':   '#8a8a8a',
+  'Navy':   '#1B2A5E', 'Orange': '#E67E22', 'Pink':   '#db7aa8',
+  'Purple': '#7B1FA2', 'Red':    '#C62828', 'Tan':    '#C4A882',
+  'White':  '#c8c8c8', 'Yellow': '#E8B400',
+};
+
+const BRANDS = [
+  'Madeira Polyneon',
+  'Madeira Classic',
+  'FHI Cotton TCX',
+  'Marathon Rayon',
+  'Marathon Polyester',
+  'Robison Anton Rayon',
+  'Pantone Solid Coated',
+];
+
+// ─────────────────────────────────────────────
+// Load data
+// ─────────────────────────────────────────────
+let DATA = [];
+let activeShade = 'all';
+let searchQuery  = '';
+let sortState = { key: null, dir: 1 };   // key null = original (last-entered) order
+
+// Rhoback fabric color -> Madeira Polyneon matches. Separate list (fabric.json), never mixed into DATA.
+let FABRIC = [];
+let activeTab = 'threads';
+let fabricSort = { key: 'fabric', dir: 1 };
+
+async function loadData() {
+  try {
+    const r = await fetch('data.json');
+    DATA = await r.json();
+  } catch(e) {
+    // Fallback: inline data (populated by build script)
+    DATA = INLINE_DATA;
+  }
+  try {
+    const f = await fetch('fabric.json');
+    if (f.ok) FABRIC = await f.json();
+  } catch(e) { /* the fabric tab shows as empty; the thread matrix still works */ }
+  DATA.forEach((row, i) => { row._i = i; });   // stable insertion order = "entered" order
+  init();
+}
+
+// ─────────────────────────────────────────────
+// Init
+// ─────────────────────────────────────────────
+function init() {
+  buildShadeFilters();
+  buildHeader();
+  buildLinks();
+  buildTabs();
+  render();
+
+  const input = document.getElementById('searchInput');
+  const clearBtn = document.getElementById('clearBtn');
+
+  input.addEventListener('input', e => {
+    searchQuery = e.target.value.toLowerCase().trim();
+    clearBtn.classList.toggle('visible', searchQuery.length > 0);
+    render();
+  });
+  clearBtn.addEventListener('click', () => {
+    input.value = '';
+    searchQuery = '';
+    clearBtn.classList.remove('visible');
+    render();
+  });
+}
+
+function buildShadeFilters() {
+  const shades = [...new Set(DATA.map(d => d.shade))].sort();
+  const container = document.getElementById('shadeFilters');
+  shades.forEach(shade => {
+    const btn = document.createElement('button');
+    btn.className = 'chip';
+    btn.dataset.shade = shade;
+    const dot = document.createElement('span');
+    dot.className = 'dot';
+    dot.style.background = SHADE_COLORS[shade] || '#999';
+    btn.appendChild(dot);
+    btn.appendChild(document.createTextNode(shade));
+    btn.addEventListener('click', () => setShade(shade));
+    container.appendChild(btn);
+  });
+  container.querySelector('[data-shade="all"]').addEventListener('click', () => setShade('all'));
+}
+
+function setShade(shade) {
+  activeShade = shade;
+  document.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.shade === shade));
+  render();
+}
+
+function buildTabs() {
+  // Thread names + swatches come from the matrix data, so fabric.json only stores the Polyneon number
+  const poly = {};
+  DATA.forEach(e => asList(e.brands['Madeira Polyneon']).forEach(t => { if (t.number && !poly[t.number]) poly[t.number] = t; }));
+  FABRIC.forEach(f => { f._threads = f.polyneon.map(n => poly[n] || { number: n }); });
+
+  document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
+    activeTab = btn.dataset.tab;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+    const fabric = activeTab === 'fabric';
+    document.getElementById('shadeFilters').style.display = fabric ? 'none' : '';
+    document.getElementById('mainTable').style.display = fabric ? 'none' : '';
+    document.getElementById('fabricTable').style.display = fabric ? '' : 'none';
+    document.getElementById('emptyHint').textContent = fabric
+      ? 'Try a different search term.' : 'Try a different search term, or clear the shade filter.';
+    window.scrollTo(0, 0);
+    render();
+  }));
+
+  document.getElementById('fabricHead').addEventListener('click', e => {
+    const btn = e.target.closest('.sbtn');
+    if (!btn) return;
+    const key = btn.dataset.key;
+    fabricSort = { key, dir: fabricSort.key === key ? -fabricSort.dir : 1 };
+    renderFabric();
+  });
+}
+
+function threadHtml(d) {
+  return `<div class="thread-item">
+        ${d.hex    ? `<span class="hex-swatch" style="background:${d.hex}"></span>` : ''}
+        ${d.number ? `<span class="thread-number">${hl(String(d.number))}</span>` : ''}
+        ${d.name   ? `<span class="thread-name">${hl(d.name)}</span>` : ''}
+        ${d.hex    ? `<span class="thread-hexcode">${hl(d.hex)}</span>` : ''}
+      </div>`;
+}
+
+function renderFabric() {
+  const q = searchQuery;
+  const has = v => v && String(v).toLowerCase().includes(q);
+  const val = f => fabricSort.key === 'number' ? naturalKey(f.polyneon[0]) : f.fabric.toLowerCase();
+  const rows = FABRIC
+    .filter(f => !q || has(f.fabric) || f._threads.some(t => has(t.number) || has(t.name) || has(t.hex)))
+    .sort((a, b) => (val(a) < val(b) ? -1 : val(a) > val(b) ? 1 : 0) * fabricSort.dir);
+
+  document.querySelectorAll('#fabricHead .sbtn').forEach(btn => {
+    const on = btn.dataset.key === fabricSort.key;
+    btn.classList.toggle('active', on);
+    btn.querySelector('.arr').textContent = on ? (fabricSort.dir === 1 ? ' ▲' : ' ▼') : '';
+  });
+  document.getElementById('statsLabel').textContent = `${rows.length} of ${FABRIC.length} fabric colors`;
+  document.getElementById('fabricTable').style.display = rows.length ? '' : 'none';
+  document.getElementById('emptyState').style.display = rows.length ? 'none' : 'block';
+  document.getElementById('fabricBody').innerHTML = rows.map(f => `<tr>
+    <td><div class="shade-wrap">
+      <span class="hex-swatch${f.hex ? '' : ' none'}"${f.hex ? ` style="background:${f.hex}"` : ''}></span>
+      <span class="shade-name">${hl(f.fabric)}</span>
+    </div></td>
+    <td class="brand-cell">${f._threads.map(threadHtml).join('')}</td>
+  </tr>`).join('');
+}
+
+function buildLinks() {
+  // Point straight at the structured issue form so submissions use the
+  // template (auto-applies the "suggestion" label + enforces required fields).
+  const issueUrl = `https://github.com/${GITHUB_REPO}/issues/new?template=suggest-match.yml`;
+  document.getElementById('suggestLink').href = issueUrl;
+  document.getElementById('footerGHLink').href = `https://github.com/${GITHUB_REPO}`;
+}
+
+// ─────────────────────────────────────────────
+// Sortable header
+// ─────────────────────────────────────────────
+function buildHeader() {
+  const head = document.getElementById('tableHead');
+  const brandCols = BRANDS.map(b => `
+    <th class="brand-header">
+      <div class="th-label">${b}</div>
+      <div class="th-sorts">
+        <button class="sbtn" data-key="${b}::number" title="Sort by ${b} number">№<span class="arr"></span></button>
+        <button class="sbtn" data-key="${b}::name" title="Sort by ${b} name">Aa<span class="arr"></span></button>
+      </div>
+    </th>`).join('');
+  head.innerHTML = `<tr>
+    <th>
+      <div class="th-label">Shade</div>
+      <div class="th-sorts"><button class="sbtn" data-key="shade" title="Sort by shade">Sort<span class="arr"></span></button></div>
+    </th>
+    ${brandCols}
+    <th class="brand-header">
+      <div class="th-label">Submitted By</div>
+      <div class="th-sorts">
+        <button class="sbtn" data-key="submitter::name" title="Sort by submitter name">Aa<span class="arr"></span></button>
+        <button class="sbtn" data-key="recent" title="Sort by date submitted">Date<span class="arr"></span></button>
+      </div>
+    </th>
+    <th class="brand-header">
+      <div class="th-label">Last Updated By</div>
+      <div class="th-sorts">
+        <button class="sbtn" data-key="updated::name" title="Sort by updater name">Aa<span class="arr"></span></button>
+        <button class="sbtn" data-key="updated::date" title="Sort by date updated">Date<span class="arr"></span></button>
+      </div>
+    </th>
+  </tr>`;
+  head.addEventListener('click', e => {
+    const btn = e.target.closest('.sbtn');
+    if (!btn) return;
+    const key = btn.dataset.key;
+    if (sortState.key === key) {
+      if (sortState.dir === 1) sortState.dir = -1;       // asc -> desc
+      else { sortState.key = null; sortState.dir = 1; }  // desc -> off (insertion order)
+    } else {
+      sortState.key = key; sortState.dir = 1;            // new column -> asc
+    }
+    render();
+  });
+}
+
+function updateSortIndicators() {
+  document.querySelectorAll('#tableHead .sbtn').forEach(btn => {
+    const arr = btn.querySelector('.arr');
+    if (btn.dataset.key === sortState.key) {
+      btn.classList.add('active');
+      arr.textContent = sortState.dir === 1 ? ' ▲' : ' ▼';
+    } else {
+      btn.classList.remove('active');
+      arr.textContent = '';
+    }
+  });
+}
+
+// A brand cell may hold one thread (object) or several (array) — normalize to a list.
+function asList(d) {
+  if (!d) return [];
+  return Array.isArray(d) ? d : [d];
+}
+
+function naturalKey(s) {
+  return String(s).replace(/\d+/g, m => m.padStart(8, '0')).toLowerCase();
+}
+
+function dateVal(e) {
+  let best = null;
+  for (const c of (e.confirmed || [])) {
+    if (c.date && (!best || c.date > best)) best = c.date;
+  }
+  return best;   // 'YYYY-MM-DD[ HH:MM]' or null
+}
+
+function updatedVal(e) {
+  return (e.updated && e.updated.date) ? e.updated.date : null;
+}
+
+function sortRows(rows) {
+  const { key, dir } = sortState;
+  if (!key) return rows.slice().sort((a, b) => a._i - b._i);
+
+  const getVal = (e) => {
+    if (key === 'shade') return e.shade ? e.shade.toLowerCase() : '';
+    if (key === 'submitter::name') {
+      const c = (e.confirmed || [])[0];
+      return c && c.by ? c.by.toLowerCase() : undefined;
+    }
+    if (key === 'updated::name') {
+      return e.updated && e.updated.by ? e.updated.by.toLowerCase() : undefined;
+    }
+    const [brand, field] = key.split('::');
+    const d = asList(e.brands[brand])[0];   // sort by the first thread in the cell
+    if (!d) return undefined;
+    if (field === 'number') return (d.number != null && d.number !== '') ? naturalKey(d.number) : undefined;
+    return d.name ? d.name.toLowerCase() : undefined;
+  };
+
+  return rows.slice().sort((a, b) => {
+    if (key === 'recent' || key === 'updated::date') {
+      const f = key === 'recent' ? dateVal : updatedVal;
+      const da = f(a), db = f(b);
+      if (da && db) return da !== db ? (da < db ? -dir : dir) : (a._i - b._i);
+      if (da && !db) return -1;          // dated rows always above undated
+      if (!da && db) return 1;
+      return (a._i - b._i) * dir;         // both undated: insertion order
+    }
+    const va = getVal(a), vb = getVal(b);
+    const ea = va === undefined, eb = vb === undefined;
+    if (ea && eb) return a._i - b._i;
+    if (ea) return 1;                      // empty cells to the bottom
+    if (eb) return -1;
+    if (va < vb) return -dir;
+    if (va > vb) return dir;
+    return a._i - b._i;
+  });
+}
+
+// ─────────────────────────────────────────────
+// Filter
+// ─────────────────────────────────────────────
+function matches(entry) {
+  if (activeShade !== 'all' && entry.shade !== activeShade) return false;
+  if (!searchQuery) return true;
+  if (entry.shade.toLowerCase().includes(searchQuery)) return true;
+  for (const [brand, raw] of Object.entries(entry.brands)) {
+    if (brand.toLowerCase().includes(searchQuery)) return true;
+    for (const d of asList(raw)) {
+      if (d.number && d.number.toString().toLowerCase().includes(searchQuery)) return true;
+      if (d.name  && d.name.toLowerCase().includes(searchQuery)) return true;
+      if (d.hex   && d.hex.toLowerCase().includes(searchQuery)) return true;
+    }
+  }
+  for (const c of entry.confirmed) {
+    if (c.by.toLowerCase().includes(searchQuery)) return true;
+  }
+  if (entry.updated && entry.updated.by && entry.updated.by.toLowerCase().includes(searchQuery)) return true;
+  return false;
+}
+
+// ─────────────────────────────────────────────
+// Highlight helper
+// ─────────────────────────────────────────────
+function hl(text) {
+  if (!searchQuery || !text) return escHtml(text || '');
+  const escaped = escHtml(text);
+  if (!searchQuery) return escaped;
+  const re = new RegExp('(' + escRegex(searchQuery) + ')', 'gi');
+  return escaped.replace(re, '<mark>$1</mark>');
+}
+function escHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function escRegex(s) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+// Render a 'YYYY-MM-DD[ HH:MM]' stamp as date with a muted time beside it.
+function fmtWhen(when) {
+  if (!when) return '';
+  const [d, t] = String(when).split(' ');
+  return `<div class="submit-date">${escHtml(d)}${t ? ` <span class="submit-time">${escHtml(t)}</span>` : ''}</div>`;
+}
+
+// ─────────────────────────────────────────────
+// Render
+// ─────────────────────────────────────────────
+function render() {
+  if (activeTab === 'fabric') { renderFabric(); return; }
+  const filtered = sortRows(DATA.filter(matches));
+  updateSortIndicators();
+  const tbody = document.getElementById('tableBody');
+  const emptyState = document.getElementById('emptyState');
+  const table = document.getElementById('mainTable');
+  const stats = document.getElementById('statsLabel');
+
+  stats.textContent = `${filtered.length} of ${DATA.length} entries`;
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = '';
+    table.style.display = 'none';
+    emptyState.style.display = 'block';
+    return;
+  }
+  table.style.display = '';
+  emptyState.style.display = 'none';
+
+  tbody.innerHTML = filtered.map(entry => {
+    const color = SHADE_COLORS[entry.shade] || '#999';
+
+    const shadeTd = `<td>
+      <div class="shade-wrap">
+        <span class="shade-swatch" style="background:${color}"></span>
+        <span class="shade-name">${hl(entry.shade)}</span>
+      </div>
+    </td>`;
+
+    const brandTds = BRANDS.map(brand => {
+      const items = asList(entry.brands[brand]).filter(d => d && (d.number || d.name));
+      if (!items.length) {
+        return `<td class="brand-cell"><span class="empty">—</span></td>`;
+      }
+      const inner = items.map(threadHtml).join('');
+      return `<td class="brand-cell">${inner}</td>`;
+    }).join('');
+
+    let submittedHtml;
+    if (entry.confirmed.length) {
+      submittedHtml = entry.confirmed.map(c =>
+        hl(c.by) + fmtWhen(c.date)
+      ).join('<br>');
+    } else {
+      submittedHtml = `<span class="empty">—</span>`;
+    }
+
+    const u = entry.updated;
+    const updatedHtml = (u && u.by)
+      ? hl(u.by) + fmtWhen(u.date)
+      : `<span class="empty">—</span>`;
+
+    return `<tr>${shadeTd}${brandTds}<td class="brand-cell">${submittedHtml}</td><td class="brand-cell">${updatedHtml}</td></tr>`;
+  }).join('');
+}
+
+// ─────────────────────────────────────────────
+// Inline fallback data (used if data.json fails)
+// ─────────────────────────────────────────────
+const INLINE_DATA = [{"shade":"Gold","brands":{"Madeira Polyneon":{"number":"1625","name":"Butterscotch"},"Madeira Classic":{"number":"1025","name":"Military Gold"}},"confirmed":[{"by":"Noelle","date":null}]},{"shade":"Green","brands":{"Madeira Polyneon":{"number":"1902","name":"Hunter Green"},"Madeira Classic":{"number":"1370","name":"Fir"}},"confirmed":[{"by":"Noelle","date":null}]},{"shade":"Red","brands":{"Madeira Polyneon":{"number":"1839","name":"Brick Red"},"Madeira Classic":{"number":"1147","name":"Christmas Red"}},"confirmed":[{"by":"Noelle","date":null}]},{"shade":"Green","brands":{"Madeira Polyneon":{"number":"1970","name":"Emerald Ink"},"FHI Cotton TCX":{"number":"19-6350","name":null}},"confirmed":[{"by":"Noelle","date":null}]},{"shade":"Brown","brands":{"Madeira Polyneon":{"number":"1559","name":"Mud Pie"},"FHI Cotton TCX":{"number":"19-0712","name":null}},"confirmed":[{"by":"Noelle","date":null}]},{"shade":"Gold","brands":{"Madeira Polyneon":{"number":"1772","name":"Military Gold"},"FHI Cotton TCX":{"number":"16-0954","name":null}},"confirmed":[{"by":"Noelle","date":null}]},{"shade":"Yellow","brands":{"Madeira Polyneon":{"number":"1735","name":"Lemonade"},"Madeira Classic":{"number":"1023","name":"Citron"}},"confirmed":[{"by":"Noelle","date":null}]},{"shade":"Red","brands":{"Madeira Polyneon":{"number":"1637","name":"Cinnamon Candy"},"Madeira Classic":{"number":"1037","name":"Tomato Red"}},"confirmed":[{"by":"Noelle","date":null}]},{"shade":"White","brands":{"Madeira Polyneon":{"number":"1801","name":"Super White"},"Madeira Classic":{"number":"1001","name":null}},"confirmed":[{"by":"Noelle","date":null}]},{"shade":"Black","brands":{"Madeira Polyneon":{"number":"1800","name":"Emerald Black"},"Madeira Classic":{"number":"1000","name":null}},"confirmed":[{"by":"Noelle","date":null}]},{"shade":"Navy","brands":{"Madeira Polyneon":{"number":"1844","name":"Indigo"},"Madeira Classic":{"number":"1044","name":"Deep Navy"}},"confirmed":[{"by":"Noelle","date":null}]},{"shade":"Yellow","brands":{"Madeira Polyneon":{"number":"1924","name":"Lemon Tart"},"FHI Cotton TCX":{"number":"13-0644","name":null}},"confirmed":[{"by":"Noelle","date":null}]},{"shade":"Red","brands":{"Madeira Polyneon":{"number":"1878","name":"Tomato Red"},"FHI Cotton TCX":{"number":"18-1664","name":null}},"confirmed":[{"by":"Noelle","date":null}]},{"shade":"Navy","brands":{"Madeira Polyneon":{"number":"1555","name":"Carbon Paper"},"FHI Cotton TCX":{"number":"19-4111","name":null}},"confirmed":[{"by":"Noelle","date":null}]},{"shade":"Green","brands":{"Madeira Polyneon":{"number":"1988","name":"Kelly Green"},"Madeira Classic":{"number":"1251","name":null}},"confirmed":[{"by":"Noelle","date":null}]},{"shade":"Orange","brands":{"Madeira Polyneon":{"number":"1965","name":"Orange Peel"},"Madeira Classic":{"number":"1278","name":null}},"confirmed":[{"by":"Noelle","date":null}]},{"shade":"Green","brands":{"Madeira Polyneon":{"number":"1650","name":"Fresh Pine"},"Madeira Classic":{"number":"1369","name":"Fresh Pine"},"FHI Cotton TCX":{"number":"18-6024","name":"Amazon"}},"confirmed":[{"by":"Noelle","date":null}]},{"shade":"Gold","brands":{"Madeira Polyneon":{"number":"1624","name":"Egg Yolk"},"Madeira Classic":{"number":"1359","name":null}},"confirmed":[{"by":"Noelle","date":null}]},{"shade":"Brown","brands":{"Madeira Polyneon":{"number":"1658","name":"Mocha"},"Madeira Classic":{"number":"1258","name":null}},"confirmed":[{"by":"Noelle","date":null}]},{"shade":"Navy","brands":{"Madeira Polyneon":{"number":"1967","name":"Dark Denim"},"Madeira Classic":{"number":"1243","name":"Pea Coat"}},"confirmed":[{"by":"Noelle","date":"2026-03-17"}]},{"shade":"Blue","brands":{"Madeira Polyneon":{"number":"1671","name":"Country Kitchen Blue"},"Madeira Classic":{"number":"1028","name":"Country Kitchen Blue"}},"confirmed":[{"by":"Noelle","date":null}]},{"shade":"Navy","brands":{"Madeira Polyneon":{"number":"1676","name":"Hanukkuh Blue"},"Madeira Classic":{"number":"1167","name":"Blue Ink"}},"confirmed":[{"by":"Noelle","date":null}]},{"shade":"Green","brands":{"Madeira Polyneon":{"number":"1704","name":"Evergreen"},"Madeira Classic":{"number":"1390","name":"Forest Green"},"FHI Cotton TCX":{"number":"19-5232","name":null},"Robison Anton Rayon":{"number":"2460","name":"Field Green"},"Pantone Solid Coated":{"number":"3308","name":null}},"confirmed":[{"by":"Noelle","date":"2026-03-20"}]},{"shade":"Yellow","brands":{"Madeira Polyneon":{"number":"1971","name":"Saffron"},"Madeira Classic":{"number":"1125","name":"Saffron"}},"confirmed":[{"by":"Noelle","date":null}]},{"shade":"Brown","brands":{"Madeira Polyneon":{"number":"1945","name":"Sienna"},"Madeira Classic":{"number":"1145","name":"Coffee Bean"}},"confirmed":[{"by":"Noelle","date":"2026-03-16"},{"by":"Jette","date":"2026-03-16"}]},{"shade":"Gold","brands":{"Madeira Polyneon":{"number":"1670","name":"Khaki"},"Madeira Classic":{"number":"1070","name":"Vegas Gold"}},"confirmed":[{"by":"Noelle","date":"2026-03-16"}]},{"shade":"Blue","brands":{"Madeira Polyneon":{"number":"1531","name":"Delphinium"},"Madeira Classic":{"number":"1143","name":"China Blue"}},"confirmed":[{"by":"Noelle","date":"2026-03-17"}]},{"shade":"Green","brands":{"Madeira Polyneon":{"number":"1904","name":"Dark Sage"},"FHI Cotton TCX":{"number":"18-0121","name":"Elm Green"}},"confirmed":[{"by":"Noelle","date":"2026-03-18"}]},{"shade":"Yellow","brands":{"Madeira Polyneon":{"number":"1980","name":"Sunflower"},"Madeira Classic":{"number":"1124","name":"Buttercup"}},"confirmed":[{"by":"Noelle","date":"2026-03-18"},{"by":"Jette","date":"2026-03-18"}]},{"shade":"Tan","brands":{"Madeira Polyneon":{"number":"1582","name":"White Linen"},"Madeira Classic":{"number":"1072","name":"Coconut Cream"}},"confirmed":[{"by":"Noelle","date":"2026-03-18"}]},{"shade":"Brown","brands":{"Madeira Polyneon":{"number":"1729","name":"Buckskin"},"Madeira Classic":{"number":"1328","name":"Buckskin"}},"confirmed":[{"by":"Noelle","date":"2026-03-18"}]},{"shade":"Brown","brands":{"Madeira Polyneon":{"number":"1945","name":"Sienna"},"Madeira Classic":{"number":"1329","name":"Toasted Marshmallow"}},"confirmed":[{"by":"Noelle","date":"2026-03-18"}]},{"shade":"Brown","brands":{"Madeira Polyneon":{"number":"1558","name":"French Roast"},"Madeira Classic":{"number":"1130","name":"Chocolate Chip"}},"confirmed":[{"by":"Noelle","date":"2026-03-18"}]},{"shade":"Gold","brands":{"Madeira Polyneon":{"number":"1738","name":"Champagne"},"FHI Cotton TCX":{"number":"14-1110","name":"Boulder"}},"confirmed":[]},{"shade":"Blue","brands":{"Madeira Polyneon":{"number":"1743","name":"Oxford Blue"},"FHI Cotton TCX":{"number":"19-3832","name":"Navy Blue"}},"confirmed":[]},{"shade":"Green","brands":{"Madeira Polyneon":{"number":"1749","name":"Green Thumb"},"FHI Cotton TCX":{"number":"16-6339","name":"Vibrant Green"}},"confirmed":[]},{"shade":"Blue","brands":{"Madeira Polyneon":{"number":"1642","name":"Lapis"},"FHI Cotton TCX":{"number":"19-4048","name":"Baleine Blue"}},"confirmed":[]},{"shade":"Red","brands":{"Madeira Polyneon":{"number":"1754","name":"Raspberry Punch"},"Madeira Classic":{"number":"1485?","name":null},"FHI Cotton TCX":{"number":"17-1664","name":"Poppy Red"}},"confirmed":[]},{"shade":"Grey","brands":{"Madeira Polyneon":{"number":"1687","name":"Sterling Silver"},"FHI Cotton TCX":{"number":"15-4704","name":"Pigeon"}},"confirmed":[]},{"shade":"Grey","brands":{"Madeira Polyneon":{"number":"1505","name":"Polished Silver"},"Madeira Classic":{"number":"1011","name":"Chrome"}},"confirmed":[]},{"shade":"Navy","brands":{"Madeira Polyneon":{"number":"1742","name":"Blue Ink"},"Madeira Classic":{"number":"1242","name":"Dark Denim"}},"confirmed":[]},{"shade":"Gold","brands":{"Madeira Polyneon":{"number":"1672","name":"Toasted Almond"},"Madeira Classic":{"number":"1192","name":"Honey Mustard"}},"confirmed":[]},{"shade":"Green","brands":{"Madeira Polyneon":{"number":"1904","name":"Dark Sage"},"Madeira Classic":{"number":"1396","name":"Dark Sage"}},"confirmed":[]},{"shade":"Green","brands":{"Madeira Polyneon":{"number":"1668","name":"Silver Sage"},"Madeira Classic":{"number":"1392","name":"Silver Sage"}},"confirmed":[]},{"shade":"Blue","brands":{"Madeira Polyneon":{"number":"1694","name":"Caribbean Blue"},"FHI Cotton TCX":{"number":"16-4834","name":"Blue Bird"}},"confirmed":[]},{"shade":"Pink","brands":{"Madeira Polyneon":{"number":"1656","name":"Fawn"},"FHI Cotton TCX":{"number":"14-1310","name":"Cameo Rose"}},"confirmed":[]},{"shade":"Orange","brands":{"Madeira Polyneon":{"number":"1965","name":"Orange Peel"},"FHI Cotton TCX":{"number":"16-1359","name":"Orange Peel"}},"confirmed":[]},{"shade":"Blue","brands":{"Madeira Polyneon":{"number":"1975","name":"Colonial Blue"},"Madeira Classic":{"number":"1042","name":"Lapis"}},"confirmed":[]},{"shade":"Green","brands":{"Madeira Polyneon":{"number":"1902","name":"Hunter Green"},"Madeira Classic":{"number":"1103","name":"Hunter Green"}},"confirmed":[]}];
+
+loadData();
+</script>
+</body>
+</html>

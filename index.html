@@ -30,24 +30,28 @@ body {
 }
 
 /* ── Header ── */
-.top-bar { background: var(--navy); color: #fff; font-family: var(--head); font-size: 12px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; padding: 10px 24px; text-align: center; }
+.top-bar { position: relative; background: var(--navy); color: #fff; font-family: var(--head); font-size: 12px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; padding: 10px 24px; text-align: center; }
+.top-info { position: absolute; right: 24px; top: 0; bottom: 0; display: flex; align-items: center; gap: 12px; letter-spacing: 0; text-transform: none; }
+.vbadge { font-family: "Aptos", "Segoe UI", sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.5px; color: #C9D0E6; white-space: nowrap; }
+.sticky-top { position: sticky; top: 0; z-index: 100; background: white; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
 header {
   background: white;
-  padding: 16px 28px;
+  padding: 16px 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px;
+  border-bottom: 1px solid var(--border);
 }
 .header-left { display: flex; align-items: center; gap: 16px; }
+.brand { font-size: 20px; font-weight: 700; letter-spacing: 3px; color: var(--navy); line-height: 1.2; }
 .ridge { display: flex; flex-shrink: 0; }
-.ridge span { width: 4px; height: 40px; }
+.ridge span { width: 4px; height: 36px; }
 .ridge .r { background: var(--red); }
 .ridge .n { background: var(--navy); }
-.header-left h1 { font-family: var(--head); font-size: 20px; font-weight: 700; color: var(--navy); }
-.header-left p  { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
-.vbadge { display: inline-block; margin-left: 8px; padding: 3px 9px; border: 1px solid var(--border); border-radius: 10px; background: white; color: var(--text-muted); font-family: "Aptos", "Segoe UI", sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.5px; white-space: nowrap; vertical-align: middle; }
+.header-left h1 { font-family: var(--head); font-size: 14px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--navy); }
+.header-right { display: flex; align-items: center; gap: 16px; }
 .header-right a {
   display: inline-flex;
   align-items: center;
@@ -68,19 +72,11 @@ header {
 .controls {
   background: white;
   border-bottom: 1px solid var(--border);
-  padding: 0 28px 14px;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  padding: 0 24px 14px;
 }
-.search-row { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; }
-.search-wrap {
-  position: relative;
-  width: 100%;
-  max-width: 420px;
-  margin-left: auto;
-}
+.info-row { display: flex; gap: 6px 16px; align-items: baseline; justify-content: space-between; flex-wrap: wrap; margin-bottom: 12px; }
+.subtitle { font-size: 12px; color: var(--text-muted); }
+.search-wrap { position: relative; width: 320px; }
 .search-icon {
   position: absolute;
   left: 10px;
@@ -92,11 +88,11 @@ header {
 }
 #searchInput {
   width: 100%;
-  padding: 8px 12px 8px 34px;
+  padding: 7px 28px 7px 34px;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 18px;
   font: inherit;
-  font-size: 14px;
+  font-size: 13px;
   color: var(--navy);
   outline: none;
   transition: border-color 0.15s;
@@ -152,7 +148,7 @@ header {
 
 /* ── Table wrapper ── */
 .table-wrap {
-  padding: 20px 28px;
+  padding: 20px 24px;
   overflow-x: auto;
 }
 table {
@@ -283,13 +279,21 @@ footer {
 footer a { color: var(--text-muted); }
 
 /* ── Tabs ── */
-.tabs { display: flex; overflow-x: auto; margin: 0 -28px 14px; padding: 0 28px; border-bottom: 1px solid var(--border); }
-.tab-btn { padding: 12px 20px; border: none; border-bottom: 3px solid transparent; background: none; color: var(--text-muted); font-family: var(--head); font-size: 13px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; white-space: nowrap; }
+.tabs { display: flex; overflow-x: auto; margin: 0 -24px 14px; padding: 0 24px; border-bottom: 1px solid var(--border); }
+.tab-btn { padding: 14px 24px; border: none; border-bottom: 3px solid transparent; background: none; color: var(--text-muted); font-family: var(--head); font-size: 13px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; white-space: nowrap; }
 .tab-btn:hover { color: var(--navy); }
 .tab-btn.active { color: var(--navy); border-bottom-color: var(--red); }
 #fabricTable { width: auto; min-width: min(620px, 100%); }
 .hex-swatch.none { border-color: transparent; }
-@media (max-width: 700px) { .search-row { flex-wrap: wrap; } .search-wrap { max-width: none; } .top-bar { font-size: 10px; letter-spacing: 2px; } .tab-btn { padding: 12px 10px; font-size: 12px; letter-spacing: 1px; } }
+@media (max-width: 1100px) { .top-bar { text-align: left; } }
+@media (max-width: 700px) {
+  .sticky-top { display: contents; }
+  header { position: sticky; top: 0; z-index: 100; padding: 12px 16px; }
+  .brand { font-size: 17px; letter-spacing: 2px; } .ridge span { height: 28px; } .header-left { gap: 10px; } .header-left h1 { font-size: 12px; letter-spacing: 1px; }
+  .header-right { width: 100%; gap: 10px; } .search-wrap { flex: 1; width: auto; min-width: 0; }
+  .top-bar { font-size: 10px; letter-spacing: 2px; padding: 10px 16px; } .top-info { right: 16px; }
+  .tab-btn { padding: 12px 10px; font-size: 12px; letter-spacing: 1px; }
+}
 
 /* ── Search highlight ── */
 mark { background: #fff3cd; border-radius: 2px; padding: 0 1px; }
@@ -297,16 +301,20 @@ mark { background: #fff3cd; border-radius: 2px; padding: 0 1px; }
 </head>
 <body>
 
-<div class="top-bar">Rhoback &mdash; Embroidery</div>
+<div class="top-bar">Rhoback &mdash; Embroidery<div class="top-info"><span class="vbadge">TCM v1.05</span></div></div>
+<div class="sticky-top">
 <header>
   <div class="header-left">
+    <div class="brand">RHOBACK</div>
     <div class="ridge"><span class="r"></span><span class="n"></span></div>
-    <div>
-    <h1>Rhoback Thread Color Matrix <span class="vbadge">TCM v1.04</span></h1>
-    <p>Cross-brand thread equivalents · Madeira Polyneon &amp; Classic · FHI Cotton TCX · Marathon Rayon &amp; Polyester · Robison Anton · Pantone</p>
-    </div>
+    <h1>Thread Color Matrix</h1>
   </div>
   <div class="header-right">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Search by number, color name, or brand…" autocomplete="off" />
+      <button class="clear-btn" id="clearBtn" title="Clear search">✕</button>
+    </div>
     <a id="suggestLink" href="#" target="_blank" rel="noopener">
       <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       Suggest a Match
@@ -319,19 +327,16 @@ mark { background: #fff3cd; border-radius: 2px; padding: 0 1px; }
     <button class="tab-btn active" data-tab="threads">Thread Matches</button>
     <button class="tab-btn" data-tab="fabric">Rhoback Fabric Colors</button>
   </div>
-  <div class="search-row">
+  <div class="info-row">
     <span class="stats" id="statsLabel"></span>
-    <div class="search-wrap">
-      <span class="search-icon">🔍</span>
-      <input type="text" id="searchInput" placeholder="Search by number, color name, or brand…" autocomplete="off" />
-      <button class="clear-btn" id="clearBtn" title="Clear search">✕</button>
-    </div>
+    <span class="subtitle">Cross-brand thread equivalents · Madeira Polyneon &amp; Classic · FHI Cotton TCX · Marathon Rayon &amp; Polyester · Robison Anton · Pantone</span>
   </div>
   <div class="filter-row" id="shadeFilters">
     <span class="filter-label">Shade</span>
     <button class="chip active" data-shade="all">All</button>
   </div>
   <div class="disclaimer">⚠ Hex codes shown are on-screen approximations — actual thread colors will vary slightly.</div>
+</div>
 </div>
 
 <div class="table-wrap">
