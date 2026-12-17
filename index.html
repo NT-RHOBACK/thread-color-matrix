@@ -33,6 +33,13 @@ body {
 .top-bar { position: relative; background: var(--navy); color: #fff; font-family: var(--head); font-size: 12px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; padding: 10px 24px; text-align: center; }
 .top-info { position: absolute; right: 24px; top: 0; bottom: 0; display: flex; align-items: center; gap: 12px; letter-spacing: 0; text-transform: none; }
 .vbadge { font-family: "Aptos", "Segoe UI", sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.5px; color: #C9D0E6; white-space: nowrap; }
+.pubdate { font-family: "Aptos", "Segoe UI", sans-serif; font-size: 11.5px; color: #C9D0E6; white-space: nowrap; }
+.xlpill { font-family: "Aptos", "Segoe UI", sans-serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0; padding: 2px 10px; border-radius: 10px; background: none; border: 1px solid #7C87AD; color: #fff; cursor: pointer; white-space: nowrap; }
+.xlpill:hover { background: rgba(255,255,255,0.12); }
+.xlpill.ok { border-color: transparent; color: #A9DDB1; }
+.xlpill.ok:hover { border-color: #7C87AD; }
+.xlpill.warn { background: #fff8e1; border-color: #f0d58a; color: #7a5800; }
+.xlpill.err { background: #fdecec; border-color: #f3c4c4; color: #a61b1b; }
 .sticky-top { position: sticky; top: 0; z-index: 100; background: white; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
 header {
   background: white;
@@ -286,12 +293,13 @@ footer a { color: var(--text-muted); }
 #fabricTable { width: auto; min-width: min(620px, 100%); }
 .hex-swatch.none { border-color: transparent; }
 @media (max-width: 1100px) { .top-bar { text-align: left; } }
+@media (max-width: 480px) { .top-bar { letter-spacing: 1px; } }
 @media (max-width: 700px) {
   .sticky-top { display: contents; }
   header { position: sticky; top: 0; z-index: 100; padding: 12px 16px; }
   .brand { font-size: 17px; letter-spacing: 2px; } .ridge span { height: 28px; } .header-left { gap: 10px; } .header-left h1 { font-size: 12px; letter-spacing: 1px; }
   .header-right { width: 100%; gap: 10px; } .search-wrap { flex: 1; width: auto; min-width: 0; }
-  .top-bar { font-size: 10px; letter-spacing: 2px; padding: 10px 16px; } .top-info { right: 16px; }
+  .top-bar { font-size: 10px; letter-spacing: 2px; padding: 10px 16px; } .top-info { right: 16px; gap: 8px; } .pubdate { font-size: 10.5px; }
   .tab-btn { padding: 12px 10px; font-size: 12px; letter-spacing: 1px; }
 }
 
@@ -301,7 +309,7 @@ mark { background: #fff3cd; border-radius: 2px; padding: 0 1px; }
 </head>
 <body>
 
-<div class="top-bar">Rhoback &mdash; Embroidery<div class="top-info"><span class="vbadge">TCM v1.05</span></div></div>
+<div class="top-bar">Rhoback &mdash; Embroidery<div class="top-info"><span class="pubdate" id="pubDate"></span><button class="xlpill" id="xlPill" type="button" hidden></button><span class="vbadge">TCM v1.06</span></div></div>
 <div class="sticky-top">
 <header>
   <div class="header-left">
@@ -418,7 +426,14 @@ async function loadData() {
     if (f.ok) FABRIC = await f.json();
   } catch(e) { /* the fabric tab shows as empty; the thread matrix still works */ }
   DATA.forEach((row, i) => { row._i = i; });   // stable insertion order = "entered" order
+  try {
+    const m = await (await fetch('meta.json', {cache: 'no-cache'})).json();
+    const [y, mo, d] = m.published.split('-');
+    document.getElementById('pubDate').textContent = `Published ${+mo}/${+d}/${y.slice(2)}`;
+  } catch(e) { /* no date shown */ }
+  PUBLISHED = { data: DATA, fabric: FABRIC };
   init();
+  bootExcel();
 }
 
 // ─────────────────────────────────────────────
@@ -471,12 +486,15 @@ function setShade(shade) {
   render();
 }
 
-function buildTabs() {
-  // Thread names + swatches come from the matrix data, so fabric.json only stores the Polyneon number
+// Thread names + swatches come from the matrix data, so the fabric list only stores the Polyneon number
+function linkFabric() {
   const poly = {};
   DATA.forEach(e => asList(e.brands['Madeira Polyneon']).forEach(t => { if (t.number && !poly[t.number]) poly[t.number] = t; }));
   FABRIC.forEach(f => { f._threads = f.polyneon.map(n => poly[n] || { number: n }); });
+}
 
+function buildTabs() {
+  linkFabric();
   document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
     activeTab = btn.dataset.tab;
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
@@ -767,6 +785,182 @@ function render() {
 
     return `<tr>${shadeTd}${brandTds}<td class="brand-cell">${submittedHtml}</td><td class="brand-cell">${updatedHtml}</td></tr>`;
   }).join('');
+}
+
+// ─────────────────────────────────────────────
+// Excel connection (Noelle's "Thread Color Matrix.xlsx"). Read only: the page never changes the file.
+// Only the connected browser sees the Excel; everyone else sees the published copy on GitHub.
+// readMatrixWorkbook() follows the same rules as read() in excel_matrix.py. Change both together.
+// ─────────────────────────────────────────────
+let PUBLISHED = { data: [], fabric: [] };
+const XL = { handle: null, modified: 0, name: '', busy: false };
+const XL_OK = 'showOpenFilePicker' in window;
+const XL_LIB = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+
+function xlDb(mode, fn) {
+  return new Promise((res, rej) => {
+    const o = indexedDB.open('threadMatrix', 1);
+    o.onupgradeneeded = () => o.result.createObjectStore('kv');
+    o.onerror = () => rej(o.error);
+    o.onsuccess = () => {
+      const r = fn(o.result.transaction('kv', mode).objectStore('kv'));
+      r.onsuccess = () => { res(r.result); o.result.close(); };
+      r.onerror = () => { rej(r.error); o.result.close(); };
+    };
+  });
+}
+
+function loadXlsx() {
+  if (window.XLSX) return Promise.resolve();
+  return new Promise((res, rej) => {
+    const s = document.createElement('script');
+    s.src = XL_LIB; s.onload = res; s.onerror = () => rej(new Error('Excel reader did not load'));
+    document.head.appendChild(s);
+  });
+}
+
+function readMatrixWorkbook(buf) {
+  const wb = XLSX.read(buf, { type: 'array' });
+  const txt = v => v == null ? '' : String(v).trim();
+  const pad = n => String(n).padStart(2, '0');
+  const when = v => {
+    if (typeof v !== 'number') return txt(v) || null;
+    const d = XLSX.SSF.parse_date_code(v);
+    return `${d.y}-${pad(d.m)}-${pad(d.d)}` + (d.H || d.M ? ` ${pad(d.H)}:${pad(d.M)}` : '');
+  };
+  const hexcode = v => { const m = /^#?([0-9a-f]{6})$/i.exec(txt(v)); return m ? '#' + m[1].toUpperCase() : null; };
+  const split = v => txt(v).split(/[\r\n,;]+/).map(x => x.trim()).filter(Boolean);
+  const order = v => txt(v) !== '' && isFinite(v) ? Number(v) : Infinity;
+  const sheet = (name, head) => {
+    const ws = wb.Sheets[name];
+    if (!ws) throw new Error(`no "${name}" tab in this Excel`);
+    const all = XLSX.utils.sheet_to_json(ws, { header: 1, raw: true, defval: null });
+    const cols = (all[0] || []).map(txt);
+    head.forEach(h => { if (!cols.includes(h)) throw new Error(`no "${h}" column on the "${name}" tab`); });
+    return all.slice(1).filter(r => r.some(c => txt(c))).map(r => Object.fromEntries(head.map(h => [h, r[cols.indexOf(h)]])));
+  };
+  const ORD = 'Order (leave blank)', SEP = '::', info = new Map();
+  sheet('Threads', ['Brand', 'Number', 'Name', 'Hex', 'Shade', ORD]).forEach(r => {
+    const b = txt(r.Brand), n = txt(r.Number), k = b + SEP + n;
+    if (BRANDS.includes(b) && n && !info.has(k)) info.set(k, { b, n, name: txt(r.Name) || null, hex: hexcode(r.Hex), shade: txt(r.Shade), order: order(r[ORD]) });
+  });
+  let rows = [];
+  sheet('Thread Matches', ['Shade', ...BRANDS, 'Submitted By', 'Submitted Date', 'Last Updated By', 'Last Updated Date', ORD]).forEach(r => {
+    const ts = BRANDS.flatMap(b => [...new Set(split(r[b]))].map(n => b + SEP + n));
+    if (!ts.length) return;
+    const dates = (when(r['Submitted Date']) || '').split('\n');
+    const e = { shade: txt(r.Shade) || (ts.map(k => info.get(k)).find(i => i && i.shade) || {}).shade || 'Grey', ts, order: order(r[ORD]),
+      confirmed: txt(r['Submitted By']).split('\n').map(x => x.trim()).filter(Boolean).map((by, i) => ({ by, date: (dates[i] || '').trim() || null })) };
+    if (txt(r['Last Updated By'])) e.updated = { by: txt(r['Last Updated By']), date: when(r['Last Updated Date']) };
+    rows.push(e);
+  });
+  // A thread that is in a match doesn't also get a row by itself; every other thread does
+  const matched = new Set(rows.filter(e => e.ts.length > 1).flatMap(e => e.ts));
+  rows = rows.filter(e => e.ts.length > 1 || !matched.has(e.ts[0]));
+  const used = new Set(rows.flatMap(e => e.ts));
+  info.forEach((v, k) => { if (!used.has(k)) rows.push({ shade: v.shade || 'Grey', ts: [k], confirmed: [], order: v.order }); });
+  rows.sort((a, b) => a.order === b.order ? 0 : a.order - b.order);
+  const data = rows.map(e => {
+    const brands = {};
+    e.ts.forEach(k => {
+      const at = k.indexOf(SEP), b = k.slice(0, at), i = info.get(k) || {}, t = { number: k.slice(at + SEP.length), name: i.name || null };
+      if (i.hex) t.hex = i.hex;
+      (brands[b] = brands[b] || []).push(t);
+    });
+    Object.keys(brands).forEach(b => { if (brands[b].length === 1) brands[b] = brands[b][0]; });
+    const out = { shade: e.shade, brands, confirmed: e.confirmed };
+    if (e.updated) out.updated = e.updated;
+    return out;
+  });
+  const fabric = [], idx = {};
+  sheet('Rhoback Fabric Colors', ['Rhoback Color Name', 'Madeira Polyneon', 'Fabric Hex']).forEach(r => {
+    const n = txt(r['Rhoback Color Name']), ps = split(r['Madeira Polyneon']);
+    if (!n || !ps.length) return;
+    if (!idx[n]) fabric.push(idx[n] = { fabric: n, hex: hexcode(r['Fabric Hex']), polyneon: [] });
+    ps.forEach(p => { if (!idx[n].polyneon.includes(p)) idx[n].polyneon.push(p); });
+    idx[n].hex = idx[n].hex || hexcode(r['Fabric Hex']);
+  });
+  return { data, fabric };
+}
+
+// Same matches as the published copy? (credit names and row order don't count)
+function unpublished(d) {
+  const rows = x => x.data.map(e => e.shade + '|' + BRANDS.flatMap(b => asList(e.brands[b]).map(t => [b, t.number, t.name || '', (t.hex || '').toUpperCase()].join('~'))).sort().join('|')).sort().join('\n');
+  const fab = x => x.fabric.map(f => [f.fabric, f.hex || '', ...f.polyneon].join('~')).sort().join('\n');
+  return rows(d) !== rows(PUBLISHED) || fab(d) !== fab(PUBLISHED);
+}
+
+function setXl(state, detail) {
+  const p = document.getElementById('xlPill'), pub = document.getElementById('pubDate');
+  const map = {
+    off:       ['',     'Connect Excel', 'Show the matches straight from the Thread Color Matrix Excel (Chrome or Edge).'],
+    reconnect: ['warn', 'Reconnect Excel', 'Showing the published copy. Click to allow the Excel again.'],
+    loading:   ['',     'Reading Excel…', ''],
+    ok:        ['ok',   '✓ Excel connected', detail],
+    changes:   ['warn', '✓ Excel connected · changes not published', detail + ' Only you see these changes until the matrix is published.'],
+    error:     ['err',  '⚠ Can’t read Excel', detail + ' Click to pick the file again.'],
+  };
+  const [cls, text, title] = map[state];
+  XL.state = state;
+  p.className = 'xlpill ' + cls; p.textContent = text; p.title = title || ''; p.hidden = false;
+  pub.hidden = state === 'ok' || state === 'changes';
+}
+
+function showData(d) {
+  DATA = d.data; FABRIC = d.fabric;
+  DATA.forEach((row, i) => { row._i = i; });
+  linkFabric();
+  render();
+}
+
+async function readExcel(force) {
+  if (!XL.handle || XL.busy) return;
+  XL.busy = true;
+  try {
+    const f = await XL.handle.getFile();
+    if (force || f.lastModified !== XL.modified) {
+      if (force) setXl('loading');
+      await loadXlsx();
+      const d = readMatrixWorkbook(await f.arrayBuffer());
+      XL.modified = f.lastModified;
+      showData(d);
+      const at = new Date(f.lastModified).toLocaleString([], { month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+      setXl(unpublished(d) ? 'changes' : 'ok', `Showing ${f.name}, last saved ${at}. Updates by itself after you save.`);
+    }
+  } catch(e) {
+    XL.modified = 0;
+    const moved = e.name === 'NotFoundError';
+    setXl('error', moved ? 'The Excel was moved or renamed.' : `Couldn’t read it (${e.message || e.name}).`);
+  }
+  XL.busy = false;
+}
+
+async function pickExcel() {
+  try {
+    const [h] = await window.showOpenFilePicker({ id: 'threadMatrix', startIn: 'documents', types: [{ description: 'Excel', accept: { 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': ['.xlsx'] } }] });
+    XL.handle = h;
+    await xlDb('readwrite', s => s.put(h, 'file'));
+    await readExcel(true);
+  } catch(e) { if (e.name !== 'AbortError') setXl('error', `Couldn’t open it (${e.message || e.name}).`); }
+}
+
+async function bootExcel() {
+  if (!XL_OK) return;   // other browsers and phones: published copy only
+  document.getElementById('xlPill').addEventListener('click', async () => {
+    if (XL.state === 'loading') return;
+    if (XL.state === 'reconnect') {
+      if (await XL.handle.requestPermission({ mode: 'read' }) === 'granted') await readExcel(true);
+      return;
+    }
+    if ((XL.state === 'ok' || XL.state === 'changes') && !confirm('The Excel is connected. Pick a different file?')) return;
+    pickExcel();
+  });
+  setInterval(() => { if (XL.state !== 'reconnect') readExcel(); }, 60000);
+  window.addEventListener('focus', () => { if (XL.state !== 'reconnect') readExcel(); });
+  try { XL.handle = await xlDb('readonly', s => s.get('file')) || null; } catch(e) { XL.handle = null; }
+  if (!XL.handle) { setXl('off'); return; }
+  if (await XL.handle.queryPermission({ mode: 'read' }) === 'granted') await readExcel(true);
+  else setXl('reconnect');
 }
 
 // ─────────────────────────────────────────────
