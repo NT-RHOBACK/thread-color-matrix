@@ -27,7 +27,7 @@
 {"fabric": "Dusk Pink", "hex": null, "polyneon": ["1941"]},
 {"fabric": "Dusty Blue", "hex": "#5B8EA4", "polyneon": ["1760"]},
 {"fabric": "Everest Grey", "hex": null, "polyneon": ["1544"]},
-{"fabric": "Exuberent Pink", "hex": "#C0428A", "polyneon": ["1709"]},
+{"fabric": "Exuberant Pink", "hex": "#C0428A", "polyneon": ["1709"]},
 {"fabric": "Fairway Green", "hex": "#3B7D23", "polyneon": ["1979"]},
 {"fabric": "Fescue", "hex": null, "polyneon": ["1652"]},
 {"fabric": "Flag Blue", "hex": null, "polyneon": ["1963"]},
@@ -86,5 +86,5 @@
 {"fabric": "Warm Stone", "hex": null, "polyneon": ["1573"]},
 {"fabric": "Washed Red", "hex": null, "polyneon": ["1616"]},
 {"fabric": "White", "hex": null, "polyneon": ["1801"]},
-{"fabric": "zone blue", "hex": null, "polyneon": ["1961"]}
+{"fabric": "Zone Blue", "hex": null, "polyneon": ["1961"]}
 ]
