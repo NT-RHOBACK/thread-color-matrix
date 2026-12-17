@@ -4,19 +4,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rhoback Thread Color Matrix</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2329304E'/%3E%3Cpath d='M8 7h16v4H8zM8 21h16v4H8zM11 11h10v10H11z' fill='white'/%3E%3Cpath d='M11 15.5l10-2M11 19l10-2' stroke='%2329304E' stroke-width='1.6'/%3E%3C/svg%3E">
 <style>
+/* Same look as the Logo Library / Embroidery Portal: Admiral Navy, Old Glory Red, Futura PT headings, Aptos body */
 :root {
-  --bg: #f6f6f4;
+  --navy: #29304E;
+  --navy-h: #49516C;
+  --red: #BF2033;
+  --bg: #F7F7F7;
   --surface: #ffffff;
-  --border: #e4e4e0;
-  --text: #1a1a1a;
-  --text-muted: #777;
-  --accent: #1a1a1a;
+  --border: #E8ECF0;
+  --text: #29304E;
+  --text-muted: #6B7B8D;
+  --head: "Futura PT", futura-pt, "Tw Cen MT", "Century Gothic", "Futura", sans-serif;
   --radius: 8px;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: "Aptos", "Segoe UI", -apple-system, sans-serif;
   background: var(--bg);
   color: var(--text);
   font-size: 14px;
@@ -25,44 +30,49 @@ body {
 }
 
 /* ── Header ── */
+.top-bar { background: var(--navy); color: #fff; font-family: var(--head); font-size: 12px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; padding: 10px 24px; text-align: center; }
 header {
-  background: #111;
-  color: white;
-  padding: 18px 28px;
+  background: white;
+  padding: 16px 28px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 12px;
 }
-.header-left h1 { font-size: 18px; font-weight: 600; letter-spacing: -0.2px; }
-.header-left p  { font-size: 12px; color: #888; margin-top: 2px; }
-.vbadge { display: inline-block; margin-left: 8px; padding: 2px 8px; border: 1px solid rgba(255,255,255,0.25); border-radius: 999px; background: rgba(255,255,255,0.1); color: #ddd; font-size: 11px; font-weight: 600; letter-spacing: 0; white-space: nowrap; vertical-align: middle; }
+.header-left { display: flex; align-items: center; gap: 16px; }
+.ridge { display: flex; flex-shrink: 0; }
+.ridge span { width: 4px; height: 40px; }
+.ridge .r { background: var(--red); }
+.ridge .n { background: var(--navy); }
+.header-left h1 { font-family: var(--head); font-size: 20px; font-weight: 700; color: var(--navy); }
+.header-left p  { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+.vbadge { display: inline-block; margin-left: 8px; padding: 3px 9px; border: 1px solid var(--border); border-radius: 10px; background: white; color: var(--text-muted); font-family: "Aptos", "Segoe UI", sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.5px; white-space: nowrap; vertical-align: middle; }
 .header-right a {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 7px 14px;
-  background: rgba(255,255,255,0.1);
-  border: 1px solid rgba(255,255,255,0.2);
+  padding: 8px 16px;
+  background: var(--navy);
+  border: 1px solid var(--navy);
   color: white;
   text-decoration: none;
   border-radius: 6px;
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 600;
   transition: background 0.15s;
 }
-.header-right a:hover { background: rgba(255,255,255,0.18); }
+.header-right a:hover { background: var(--navy-h); border-color: var(--navy-h); }
 
 /* ── Controls bar ── */
 .controls {
   background: white;
   border-bottom: 1px solid var(--border);
-  padding: 14px 28px;
+  padding: 0 28px 14px;
   position: sticky;
   top: 0;
   z-index: 100;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
 }
 .search-row { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; }
 .search-wrap {
@@ -83,14 +93,16 @@ header {
 #searchInput {
   width: 100%;
   padding: 8px 12px 8px 34px;
-  border: 1.5px solid var(--border);
+  border: 1px solid var(--border);
   border-radius: 6px;
+  font: inherit;
   font-size: 14px;
+  color: var(--navy);
   outline: none;
   transition: border-color 0.15s;
-  background: #fafafa;
+  background: white;
 }
-#searchInput:focus { border-color: #111; background: white; }
+#searchInput:focus { border-color: var(--navy); }
 .clear-btn {
   position: absolute;
   right: 8px;
@@ -111,7 +123,7 @@ header {
 /* ── Shade filter pills ── */
 .filter-row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
 .filter-label { font-size: 11px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-right: 4px; }
-.disclaimer { display: inline-block; font-size: 12px; color: #8a6d1a; margin-top: 10px; font-style: italic; background: #fdf6e3; border-left: 3px solid #e0b84c; border-radius: 4px; padding: 7px 10px; }
+.disclaimer { display: inline-block; font-size: 12px; color: var(--navy-h); margin-top: 10px; background: #F3F5FA; border-left: 3px solid var(--red); border-radius: 4px; padding: 7px 10px; }
 .chip {
   display: inline-flex;
   align-items: center;
@@ -122,13 +134,14 @@ header {
   cursor: pointer;
   font-size: 12px;
   font-weight: 500;
-  background: #f0f0ee;
-  color: var(--text-muted);
+  background: #F0F2F7;
+  font-family: inherit;
+  color: var(--navy-h);
   transition: all 0.12s;
   user-select: none;
 }
-.chip:hover { background: #e6e6e4; color: var(--text); }
-.chip.active { background: #111; color: white; border-color: #111; }
+.chip:hover { background: #E6EAF6; color: var(--text); }
+.chip.active { background: var(--navy); color: white; border-color: var(--navy); }
 .chip .dot {
   width: 9px; height: 9px;
   border-radius: 50%;
@@ -148,7 +161,7 @@ table {
   background: white;
   border-radius: var(--radius);
   overflow: hidden;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.06), 0 0 0 1px rgba(0,0,0,0.06);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 0 0 1px var(--border);
   min-width: 960px;
 }
 thead th {
@@ -157,10 +170,10 @@ thead th {
   font-size: 11px;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.8px;
   color: var(--text-muted);
-  background: #fafaf8;
-  border-bottom: 1px solid var(--border);
+  background: white;
+  border-bottom: 2px solid var(--navy);
   white-space: nowrap;
 }
 thead th.brand-header { border-left: 1px solid var(--border); }
@@ -182,18 +195,18 @@ thead th.brand-header { border-left: 1px solid var(--border); }
   text-transform: none;
   transition: all 0.12s;
 }
-.sbtn:hover { background: #f0f0ee; color: var(--text); }
-.sbtn.active { background: #111; color: #fff; border-color: #111; }
+.sbtn:hover { background: #F0F2F7; color: var(--text); }
+.sbtn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
 .sbtn .arr { font-size: 9px; }
 .submit-date { font-size: 11px; color: #aaa; margin-top: 1px; }
 .submit-time { color: #c2c2c2; }
 
-tbody tr { border-bottom: 1px solid #f2f2f0; transition: background 0.1s; }
+tbody tr { border-bottom: 1px solid var(--border); transition: background 0.1s; }
 tbody tr:last-child { border-bottom: none; }
-tbody tr:hover { background: #fafaf8; }
+tbody tr:hover { background: #F3F5FA; }
 
 td { padding: 10px 14px; vertical-align: top; }
-td.brand-cell { border-left: 1px solid #f0f0ee; }
+td.brand-cell { border-left: 1px solid var(--border); }
 
 /* ── Shade cell ── */
 .shade-wrap { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
@@ -210,7 +223,7 @@ td.brand-cell { border-left: 1px solid #f0f0ee; }
 .thread-item + .thread-item {
   margin-top: 6px;
   padding-top: 6px;
-  border-top: 1px dashed #ececea;
+  border-top: 1px dashed #D6DBE4;
 }
 .hex-swatch {
   width: 14px; height: 14px;
@@ -222,7 +235,7 @@ td.brand-cell { border-left: 1px solid #f0f0ee; }
   font-size: 13px;
   font-weight: 600;
   font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
-  color: #111;
+  color: var(--navy);
   letter-spacing: -0.3px;
 }
 .thread-name { font-size: 12px; color: var(--text-muted); }
@@ -256,7 +269,7 @@ td.brand-cell { border-left: 1px solid #f0f0ee; }
   padding: 64px 24px;
   color: var(--text-muted);
 }
-.empty-state h3 { font-size: 16px; margin-bottom: 6px; color: var(--text); }
+.empty-state h3 { font-family: var(--head); font-size: 18px; margin-bottom: 6px; color: var(--text); }
 
 /* ── Footer ── */
 footer {
@@ -270,13 +283,13 @@ footer {
 footer a { color: var(--text-muted); }
 
 /* ── Tabs ── */
-.tabs { display: flex; gap: 4px; flex-shrink: 0; }
-.tab-btn { padding: 7px 14px; border: 1.5px solid var(--border); border-radius: 6px; background: white; color: var(--text-muted); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
-.tab-btn:hover { background: #f0f0ee; color: var(--text); }
-.tab-btn.active { background: #111; color: white; border-color: #111; }
+.tabs { display: flex; overflow-x: auto; margin: 0 -28px 14px; padding: 0 28px; border-bottom: 1px solid var(--border); }
+.tab-btn { padding: 12px 20px; border: none; border-bottom: 3px solid transparent; background: none; color: var(--text-muted); font-family: var(--head); font-size: 13px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; white-space: nowrap; }
+.tab-btn:hover { color: var(--navy); }
+.tab-btn.active { color: var(--navy); border-bottom-color: var(--red); }
 #fabricTable { width: auto; min-width: min(620px, 100%); }
 .hex-swatch.none { border-color: transparent; }
-@media (max-width: 700px) { .search-row { flex-wrap: wrap; } .search-wrap { max-width: none; } }
+@media (max-width: 700px) { .search-row { flex-wrap: wrap; } .search-wrap { max-width: none; } .top-bar { font-size: 10px; letter-spacing: 2px; } .tab-btn { padding: 12px 10px; font-size: 12px; letter-spacing: 1px; } }
 
 /* ── Search highlight ── */
 mark { background: #fff3cd; border-radius: 2px; padding: 0 1px; }
@@ -284,10 +297,14 @@ mark { background: #fff3cd; border-radius: 2px; padding: 0 1px; }
 </head>
 <body>
 
+<div class="top-bar">Rhoback &mdash; Embroidery</div>
 <header>
   <div class="header-left">
-    <h1>Rhoback Thread Color Matrix <span class="vbadge">TCM v1.03</span></h1>
+    <div class="ridge"><span class="r"></span><span class="n"></span></div>
+    <div>
+    <h1>Rhoback Thread Color Matrix <span class="vbadge">TCM v1.04</span></h1>
     <p>Cross-brand thread equivalents · Madeira Polyneon &amp; Classic · FHI Cotton TCX · Marathon Rayon &amp; Polyester · Robison Anton · Pantone</p>
+    </div>
   </div>
   <div class="header-right">
     <a id="suggestLink" href="#" target="_blank" rel="noopener">
@@ -298,11 +315,11 @@ mark { background: #fff3cd; border-radius: 2px; padding: 0 1px; }
 </header>
 
 <div class="controls">
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="threads">Thread Matches</button>
+    <button class="tab-btn" data-tab="fabric">Rhoback Fabric Colors</button>
+  </div>
   <div class="search-row">
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="threads">Thread Matches</button>
-      <button class="tab-btn" data-tab="fabric">Rhoback Fabric Colors</button>
-    </div>
     <span class="stats" id="statsLabel"></span>
     <div class="search-wrap">
       <span class="search-icon">🔍</span>
